@@ -1,0 +1,177 @@
+{
+ "source": "NASA GIBS WMTS (EPSG:3857), public domain; acknowledge NASA GIBS / ESDIS",
+ "downloaded": "2026-11-05",
+ "bbox_lon_lat": [
+  6.5,
+  29.8,
+  14.0,
+  38.6
+ ],
+ "layers": {
+  "relief": {
+   "title": "ASTER GDEM greyscale shaded relief (NASA GIBS)",
+   "url_template": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/ASTER_GDEM_Greyscale_Shaded_Relief/default/GoogleMapsCompatible_Level12/{z}/{y}/{x}.jpg",
+   "ext": "jpg",
+   "zooms": [
+    3,
+    10
+   ],
+   "tile_ranges": {
+    "3": [
+     4,
+     4,
+     3,
+     3
+    ],
+    "4": [
+     8,
+     8,
+     6,
+     6
+    ],
+    "5": [
+     16,
+     17,
+     12,
+     13
+    ],
+    "6": [
+     33,
+     34,
+     24,
+     26
+    ],
+    "7": [
+     66,
+     68,
+     49,
+     52
+    ],
+    "8": [
+     132,
+     137,
+     98,
+     105
+    ],
+    "9": [
+     265,
+     275,
+     196,
+     211
+    ],
+    "10": [
+     530,
+     551,
+     392,
+     423
+    ]
+   },
+   "tiles": 952,
+   "failed": 0
+  },
+  "simple": {
+   "title": "Land and water (OpenStreetMap data via NASA GIBS), recoloured ivory land / light-blue sea",
+   "url_template": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/OSM_Land_Water_Map/default/GoogleMapsCompatible_Level9/{z}/{y}/{x}.png",
+   "ext": "png",
+   "zooms": [
+    3,
+    9
+   ],
+   "tile_ranges": {
+    "3": [
+     4,
+     4,
+     3,
+     3
+    ],
+    "4": [
+     8,
+     8,
+     6,
+     6
+    ],
+    "5": [
+     16,
+     17,
+     12,
+     13
+    ],
+    "6": [
+     33,
+     34,
+     24,
+     26
+    ],
+    "7": [
+     66,
+     68,
+     49,
+     52
+    ],
+    "8": [
+     132,
+     137,
+     98,
+     105
+    ],
+    "9": [
+     265,
+     275,
+     196,
+     211
+    ]
+   },
+   "tiles": 248,
+   "failed": 0
+  },
+  "night": {
+   "title": "NASA Black Marble 2016 (VIIRS night lights, NASA GIBS)",
+   "url_template": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_Black_Marble/default/2016-01-01/GoogleMapsCompatible_Level8/{z}/{y}/{x}.png",
+   "ext": "png",
+   "zooms": [
+    3,
+    8
+   ],
+   "tile_ranges": {
+    "3": [
+     4,
+     4,
+     3,
+     3
+    ],
+    "4": [
+     8,
+     8,
+     6,
+     6
+    ],
+    "5": [
+     16,
+     17,
+     12,
+     13
+    ],
+    "6": [
+     33,
+     34,
+     24,
+     26
+    ],
+    "7": [
+     66,
+     68,
+     49,
+     52
+    ],
+    "8": [
+     132,
+     137,
+     98,
+     105
+    ]
+   },
+   "tiles": 72,
+   "failed": 0
+  }
+ }
+}

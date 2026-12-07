@@ -49,3 +49,28 @@ make audit-plots PLOT_AUDIT_PATHS="static/portfolio layouts/portfolio"
 Downloaded archives remain in `.tools/downloads/`, making repeated setup runs
 fast. Delete only `.tools/` if a completely clean toolchain reinstall is needed;
 the directory is ignored by Git.
+
+## Switch competition showcase
+
+The guided study is at `/portfolio/switch/` and loads inside the portfolio only
+when its project reaches the viewport. It uses the original research atlas,
+animated final deck, and saved final model outputs. The charts do not rerun the
+Python model. Leaflet, fonts, map tiles, and study data are served locally; only
+the atlas's optional online street map and external references need internet.
+
+To refresh the imported artifacts from the competition workspace:
+
+```bash
+.tools/bin/node scripts/portfolio/import_switch.mjs /path/to/switch_competition
+make test
+```
+
+The importer reads `output/final/199_JouleInitiative_R4_FinalDeck` and the locked
+`research/round2_evidence/model/round4_final/round4_final_numbers.md`. It preserves
+source geometry dates, reconciles the atlas's earlier outputs and Italy exchange
+ratio to the finals, repairs local source links, and shares one atlas with the
+deck. Building-footprint tiles are excluded. The guide's HTML, CSS, and JS remain
+separate from the imported artifacts.
+
+`test-switch.mjs` checks exported counts, budget bases, annual quantiles, tested
+cut packages, consistency between the guide and atlas, and local artifact links.

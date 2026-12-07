@@ -48,4 +48,5 @@ test-sierra: setup
 test:
 	@$(MAKE) --no-print-directory build
 	@.tools/bin/node scripts/dev/test-sierra.mjs
+	@.tools/bin/node scripts/dev/test-switch.mjs
 	@$(MAKE) --no-print-directory audit-plots

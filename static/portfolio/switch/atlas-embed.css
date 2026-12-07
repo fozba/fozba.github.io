@@ -1,0 +1,10 @@
+/* Keep the original research atlas usable on its own; simplify its guided embed. */
+.embedded .shell { display:block; height:100vh; min-height:0; }
+.embedded aside { display:none; }
+.embedded .mapwrap { height:100vh; min-height:0; }
+.embedded .plan-card, .embedded .tools, .embedded #building-status { display:none; }
+.embedded .legend { min-width:160px; max-width:210px; font-size:11px; max-height:180px; }
+.embedded .leaflet-control-attribution { max-width:90%; font-size:9px; }
+.embedded .leaflet-popup-content { min-width:180px; max-width:270px; }
+@media(max-width:520px) { .embedded .legend { max-height:135px; max-width:180px; } }
+@media(prefers-reduced-motion:reduce) { .plan-pin i, .plan-flow { animation:none !important; } }

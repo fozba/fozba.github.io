@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tunisia energy atlas</title>
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <style>
+    :root {
+      --ink:#17313b; --muted:#587078; --line:#dfe6e2; --paper:#fff; --bg:#eef2ef;
+      --teal:#123d42; --teal-2:#087d77; --accent:#e56d23; --warn:#d49137;
+      font-family:Inter,"Segoe UI",Arial,sans-serif; color:var(--ink); background:var(--bg);
+    }
+    * {box-sizing:border-box}
+    body {margin:0;background:var(--bg)}
+    .shell {display:grid;grid-template-columns:360px minmax(0,1fr);height:100vh;min-height:550px}
+    aside {background:var(--paper);overflow:auto;border-right:1px solid #d5ddd8;z-index:1001;box-shadow:0 2px 14px #183b4020}
+    .header {padding:18px 20px 14px;background:var(--teal);color:#fff}
+    .eyebrow {font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9ed9c7;font-weight:700}
+    h1 {font-size:23px;line-height:1.1;margin:6px 0 6px}
+    .header p {font-size:12.5px;line-height:1.45;margin:0;color:#d2e7df}
+    .btnrow {display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+    button {font:inherit;cursor:pointer}
+    .btn {border:1px solid #bdcac5;background:#fff;color:var(--ink);border-radius:7px;padding:7px 11px;font-size:12.5px;font-weight:600}
+    .btn:hover {border-color:var(--teal-2)}
+    .btn.primary {background:var(--accent);border-color:var(--accent);color:#fff}
+    .btn.ghost {background:transparent;color:#d2e7df;border-color:#4f7a7c}
+    details.group {border-bottom:1px solid var(--line)}
+    details.group > summary {list-style:none;cursor:pointer;padding:13px 18px;font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:#38616a;display:flex;justify-content:space-between;align-items:center}
+    details.group > summary::-webkit-details-marker {display:none}
+    details.group > summary::after {content:"+";font-size:16px;color:#7a9196}
+    details.group[open] > summary::after {content:"–"}
+    .body {padding:0 18px 14px}
+    h2 {font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 9px;color:#38616a}
+    label {display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.35;margin:8px 0;cursor:pointer}
+    label input {margin-top:2px;accent-color:var(--teal-2)}
+    .sw {display:inline-block;width:14px;height:10px;border-radius:2px;margin-top:3px;flex:0 0 auto}
+    .sw.line {height:3px;margin-top:7px;border-radius:2px}
+    .sw.dot {width:10px;height:10px;border-radius:50%}
+    select {width:100%;padding:8px 9px;border:1px solid #bdcac5;border-radius:7px;background:#fff;color:var(--ink);font-size:13px}
+    .inline {display:grid;grid-template-columns:1fr 84px;gap:8px}
+    .sub {font-size:11.5px;font-weight:700;color:#38616a;margin:14px 0 4px;text-transform:uppercase;letter-spacing:.06em}
+    small,.hint {display:block;font-size:11px;line-height:1.45;color:var(--muted)}
+    .hint {margin:6px 0 0}
+    details.note {margin:6px 0 2px}
+    details.note summary {cursor:pointer;font-size:11px;color:var(--teal-2);font-weight:600}
+    details.note p {font-size:11px;line-height:1.45;color:var(--muted);margin:5px 0 0}
+    .warn {border-left:3px solid var(--warn);background:#fff8ec;padding:9px 11px;font-size:11.5px;line-height:1.4;margin-top:10px}
+    input[type=range] {width:100%;accent-color:var(--teal-2)}
+    a {color:#057b79}
+    #map {width:100%;height:100%;background:#e5ece8}
+    .legend {background:#fff;padding:10px 12px;border-radius:8px;box-shadow:0 2px 12px #17313b30;min-width:210px;max-width:260px;font-size:12px;line-height:1.4;max-height:60vh;overflow:auto}
+    .legend-title {font-weight:700;margin-bottom:6px}
+    .ramp {display:flex;height:12px;border-radius:3px;overflow:hidden;margin:5px 0}
+    .ramp span {flex:1}
+    .range {display:flex;justify-content:space-between;color:#526971}
+    .meta {margin-top:7px;color:#657b7e;font-size:11px}
+    .keyrow {display:flex;gap:8px;align-items:center;margin:3px 0}
+    .status {background:var(--teal);color:#fff;padding:8px 12px;border-radius:20px;font-size:12px;pointer-events:none;box-shadow:0 2px 8px #0004;max-width:380px}
+    .status:empty {display:none}
+    .leaflet-popup-content {line-height:1.45;min-width:240px}
+    .popup-title {font-weight:750;font-size:15px;margin-bottom:5px}
+    .popup-row {display:flex;justify-content:space-between;gap:15px;border-top:1px solid #e4eae6;padding:3px 0}
+    .popup-row b {white-space:nowrap}
+    .napkin {background:#fff4ec;border-left:3px solid var(--accent);padding:6px 8px;margin-top:7px;font-size:11.5px}
+    /* map-side controls */
+    .tools {display:flex;flex-direction:column;gap:6px}
+    .tools button {background:#fff;border:1px solid #c9d4cf;border-radius:7px;padding:6px 9px;font-size:12px;font-weight:600;color:var(--ink);box-shadow:0 1px 5px #0002}
+    .tools button.on {background:var(--accent);border-color:var(--accent);color:#fff}
+    .measure-readout {background:#fff;border-radius:7px;padding:6px 9px;font-size:12px;box-shadow:0 1px 5px #0002}
+    .measure-readout:empty {display:none}
+    .proj-icon {display:grid;place-items:center}
+    .proj-icon i {display:block;border:2px solid #fff;box-shadow:0 1px 4px #0006}
+    .prod-label {background:#ffffffe6;border:0;box-shadow:0 1px 4px #0003;font-size:11px;font-weight:700;color:#5b3416;padding:2px 6px}
+    .prod-label.gas {color:#0b5d68}
+    @media(max-width:780px){.shell{display:block;height:auto}aside{height:45vh;border-right:0}.mapwrap{height:55vh;min-height:380px}}
+    .s23-site i{box-shadow:0 0 0 .5px #0006}
+  .s23-label span{position:absolute;left:7px;top:-7px;white-space:nowrap;font:600 10.5px/1 system-ui,Segoe UI,Arial,sans-serif;color:#1b2b2a;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff}
+  .s23-plant b{display:inline-block;min-width:14px;padding:1px 2px;border-radius:3px;color:#fff;font:700 8.5px/11px system-ui,Arial,sans-serif;text-align:center;border:1px solid #fff}
+  /* our plan (v4, 5 Nov 2026) */
+  .plan-grid {display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+  .plan-grid label {margin:4px 0;font-size:12.5px}
+  .plan-head {font-size:11px;font-weight:700;color:#38616a;margin:10px 0 2px;text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;gap:6px}
+  .plan-head i {display:inline-block;width:10px;height:10px;border-radius:3px}
+  .plan-btns {display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 6px}
+  .plan-btns button {border:1px solid #bdcac5;background:#fff;border-radius:7px;padding:5px 9px;font-size:12px;font-weight:600;color:var(--ink)}
+  .plan-btns button:hover {border-color:var(--teal-2)}
+  .plan-pin {position:relative;display:grid;place-items:center}
+  .plan-pin b {position:relative;z-index:2;display:inline-block;padding:2px 6px;border-radius:9px;color:#fff;font:800 11px/1.1 system-ui,Segoe UI,Arial,sans-serif;border:1.5px solid #fff;box-shadow:0 1px 5px #0007;white-space:nowrap}
+  .plan-pin i {position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2.5px solid currentColor;opacity:0;animation:planpulse 2.4s ease-out infinite}
+  @keyframes planpulse {0%{transform:scale(.35);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+  .plan-flow {stroke-dasharray:10 9;animation:planflow 1.3s linear infinite}
+  @keyframes planflow {to{stroke-dashoffset:-19}}
+  .plan-arrow {width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:14px solid currentColor;filter:drop-shadow(0 0 1.5px #fff)}
+  .plan-card {background:#fff;border-radius:10px;box-shadow:0 2px 14px #17313b45;padding:10px 13px;width:300px;font-size:12.5px;line-height:1.42}
+  .plan-card:empty {display:none}
+  .plan-card .tag {display:inline-block;color:#fff;border-radius:8px;padding:2px 8px;font-weight:800;margin-right:6px}
+  .plan-card .ttl {font-weight:750;font-size:14.5px}
+  .plan-card .kv {display:flex;justify-content:space-between;border-top:1px solid #e4eae6;padding:3px 0;gap:12px}
+  .plan-card .kv b {white-space:nowrap}
+  .plan-card .sm {color:#657b7e;font-size:11px;margin-top:5px}
+  .plan-label span {position:absolute;white-space:nowrap;font:700 11px/1 system-ui,Segoe UI,Arial,sans-serif;color:#17313b;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff;transform:translate(10px,-6px)}
+</style>
+<link rel="stylesheet" href="../atlas-embed.css">
+<script>if(new URLSearchParams(location.search).has("embed"))document.documentElement.classList.add("embedded");</script>
+</head>
+<body>
+<div class="shell">
+  <aside>
+    <div class="header">
+      <div class="eyebrow">Switch 2026 · Team 199 · research atlas · finals edition</div>
+      <h1>Tunisia energy atlas</h1>
+      <p>Measured household conditions, resources, STEG's grid, oil &amp; gas, and our 10-year plan. Layers differ in date and precision — open a layer's notes before quoting it.</p>
+      <p style="margin-top:8px">Building-footprint tiles are omitted from this web edition. Census and target-area layers remain available.</p><div class="btnrow">
+        <button class="btn ghost" id="reset-btn">Reset view</button>
+      </div>
+    </div>
+
+
+    <details class="group" open>
+      <summary>Shading · households &amp; resources</summary>
+      <div class="body">
+        <div class="sub" style="margin-top:2px">Background</div>
+        <select id="background" aria-label="Background map">
+          <option value="simple" selected>Simple map · land and water (offline)</option>
+          <option value="plain">Plain · Tunisia only (offline)</option>
+          <option value="relief">Terrain · shaded relief (NASA, offline)</option>
+          <option value="night">Night lights 2016 (NASA Black Marble, offline)</option>
+          <option value="osm">Street map · Esri (internet needed)</option>
+        </select>
+        <small class="hint" id="basemap-status" role="status" aria-live="polite">Simple, terrain and night tiles are cached for Tunisia and Sicily; only the street map needs the internet.</small>
+        <details class="note"><summary>About the backgrounds</summary><p>Simple map: OpenStreetMap land and water polygons served by NASA GIBS, recoloured, cached to zoom 9. Street map: Esri World Street Map (online; OpenStreetMap's own tile servers refuse requests from local files). Terrain: ASTER GDEM greyscale shaded relief; night lights: NASA Black Marble 2016 annual composite (VIIRS), both from NASA GIBS (public domain), cached to zoom 10 and 8. Night-light brightness is not a measure of electricity access or service quality: Tunisia's connection rate is near-universal, and lights track population and activity.</p></details>
+        <div class="sub">Households (INS 2024, by governorate)</div>
+        <select id="social" aria-label="Household indicator">
+          <optgroup label="Counts (for program sizing)">
+            <option value="solid_heat_households">Households heating mainly with wood/charcoal (count)</option>
+            <option value="households">All households (count)</option>
+          </optgroup>
+          <optgroup label="Shares, all households">
+            <option value="solid_heat_total">Wood/charcoal main heating (% of households)</option>
+            <option value="no_heat_energy_total">No heating energy used (% of households)</option>
+            <option value="ac_ownership_total">Air-conditioner ownership (% of households)</option>
+            <option value="steg_connection_total">Dwellings connected to STEG (%)</option>
+          </optgroup>
+          <optgroup label="Shares, rural households">
+            <option value="solid_heat_rural">Rural wood/charcoal main heating (%)</option>
+            <option value="ac_ownership_rural">Rural air-conditioner ownership (%)</option>
+            <option value="steg_connection_rural">Rural dwellings connected to STEG (%)</option>
+            <option value="rural_household_share">Rural share of households (%)</option>
+          </optgroup>
+          <optgroup label="Agriculture">
+            <option value="fao_olive_area">Olive area (FAO; km²)</option>
+          </optgroup>
+          <option value="none">No governorate shading</option>
+        </select>
+        <details class="note"><summary>About these values</summary><p>INS 2024 census values assigned to whole governorates; they do not locate individual neighbourhoods or homes. Counts = governorate households × share. Connection to STEG is near-universal, so service gaps are about heating, cooling, cost and reliability, not wires. FAO olive area: 2022 imagery, cover area not groves.</p></details>
+
+        <div class="sub">Resource &amp; climate</div>
+        <div class="inline">
+          <select id="climate" aria-label="Resource or climate layer">
+            <option value="none">No resource shading</option>
+            <option value="PVOUT">Solar PV potential (kWh/kWp/day)</option>
+            <option value="WIND_CF">Wind capacity factor, modeled (%)</option>
+            <option value="WIND_WS100">Wind speed at 100 m (m/s)</option>
+            <option value="T2M">Mean air temperature (°C)</option>
+            <option value="PRECTOTCORR">Precipitation (mm/day)</option>
+            <option value="ALLSKY_SFC_SW_DWN">Solar irradiance (kWh/m²/day)</option>
+          </select>
+          <select id="month" aria-label="Month">
+            <option value="ANN">Annual</option><option value="JAN">Jan</option><option value="FEB">Feb</option>
+            <option value="MAR">Mar</option><option value="APR">Apr</option><option value="MAY">May</option>
+            <option value="JUN">Jun</option><option value="JUL">Jul</option><option value="AUG">Aug</option>
+            <option value="SEP">Sep</option><option value="OCT">Oct</option><option value="NOV">Nov</option><option value="DEC">Dec</option>
+          </select>
+        </div>
+        <details class="note"><summary>About these values</summary><p>PV: Global Solar Atlas V2 modeled fixed-tilt output (~1 km). Wind: Global Wind Atlas 3 modeled 100-m mean speed and gross capacity factor for an IEC class II turbine (250 m grid, shown at ~1 km); gross means before wake, availability and other losses. Climate: NASA POWER 2001–2020 coarse cells. None of these is a site measurement, roof suitability or grid-connection assessment. Month applies to PV and NASA layers only.</p></details>
+        <div class="sub">Shading opacity</div>
+        <input type="range" id="opacity" min="0.15" max="1" step="0.05" value="0.85" aria-label="Shading opacity">
+      </div>
+    </details>
+
+    <details class="group" open>
+      <summary>Our plan · 15 lines</summary>
+      <div class="body">
+        <div class="plan-btns">
+          <button id="plan-all" title="Show every line of the plan">Show all</button>
+          <button id="plan-none" title="Hide every line of the plan">Hide all</button>
+          <button id="plan-prev" title="Show the previous line only and zoom to it">◀ Prev</button>
+          <button id="plan-next" title="Show the next line only and zoom to it">Next ▶</button>
+        </div>
+        <div id="plan-list"></div>
+        <div class="plan-head">Around the plan</div>
+        <label><input type="checkbox" data-layer="plan-others"><span class="sw line" style="background:repeating-linear-gradient(90deg,#2f4b7c 0 6px,transparent 6px 9px)"></span>Built by others, which the plan builds on (World Bank, EBRD, ELMED, STEG study)</label>
+        <label><input type="checkbox" data-layer="plan-barter"><span class="sw line" style="background:linear-gradient(90deg,#e0a030 50%,#2f6db5 50%)"></span>Barter flows with Italy and Algeria</label>
+        <label><input type="checkbox" data-layer="target-homes"><span class="sw dot" style="background:#c0392b"></span>Homes programme targets (1 dot = 50 homes; colour = distance to a substation)</label>
+        <small class="hint">Dots: <b style="color:#2e8b57">&lt;10 km</b> · <b style="color:#d98a0b">10–25 km</b> · <b style="color:#c0392b">&gt;25 km</b> from the nearest known substation (a proxy for feeder length).</small>
+        <details class="note"><summary>About these layers</summary><p>Geometry is from the November 2026 research atlas; plan outputs are reconciled to the final Round 4 model. Costs here are base costs in constant 2026 US$ million, before uncertainty, maintenance and the household interest subsidy. Our new lines are drawn straight between named substations; plant sites are shown by area. Others' projects are taken from the digitised STEG 2023 map. Barter arrows are schematic. Target homes: each delegation's census count of wood-heating homes (INS 2024) is spread over randomly chosen detected buildings in that delegation, so dots show where target homes are likely, not which houses. Built by <code>src/build_plan_layers.py</code>; per-delegation table in <a href="sources/target_homes_by_delegation.csv">target_homes_by_delegation.csv</a>.</p></details>
+      </div>
+    </details>
+
+    <details class="group" open>
+      <summary>STEG 2023 network (digitised)</summary>
+      <div class="body">
+        <label><input type="checkbox" data-layer="steg23-existing"><span class="sw line" style="background:#d7191c"></span>Lines in service</label>
+        <label><input type="checkbox" data-layer="steg23-planned"><span class="sw line" style="background:repeating-linear-gradient(90deg,#d7191c 0 6px,transparent 6px 10px)"></span>Planned lines ("en projet")</label>
+        <label><input type="checkbox" data-layer="steg23-study"><span class="sw line" style="background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 5px,#111 5px 12px,transparent 12px 15px)"></span>Lines under study ("en étude")</label>
+        <label><input type="checkbox" data-layer="steg23-retire"><span class="sw line" style="background:repeating-linear-gradient(90deg,#0aa5c2 0 2px,transparent 2px 6px)"></span>Lines to be retired ("à déclasser")</label>
+        <label><input type="checkbox" data-layer="steg23-sites"><span class="sw" style="background:#d7191c;border-radius:0"></span>Substations (hollow = planned)</label>
+        <label><input type="checkbox" data-layer="steg23-plants"><span class="sw dot" style="background:#1f78d1"></span>Plants (black existing · blue STEG project · brown IPP project)</label>
+        <label><input type="checkbox" data-layer="steg23-labels">Substation names</label>
+        <small class="hint">Colour = voltage: <b style="color:#111">400 kV</b> · <b style="color:#d7191c">225 kV</b> · <b style="color:#0aa5c2">150 kV</b> · <b style="color:#2e9e3a">90 kV</b>. Thicker = double circuit. A substation outlined in another colour has a planned higher-voltage level.</small>
+        <details class="note"><summary>About these layers</summary><p>Read from the vector content of STEG's official <a href="sources/reseau_elec_2023.pdf" target="_blank" rel="noopener">2023 production and transport map</a>: every line, substation square, plant icon and label, classified with the map's own legend (<code>src/digitize_steg_2023_network.py</code>). The Tunis, Cap Bon and Sahel insets are zoomed copies of the main map: each area is taken once, from the most detailed drawing (Tunis &gt; Cap Bon &gt; Sahel &gt; main map), and a main-map line running into an inset is joined to the inset piece that continues it. The Sicily panel is placed on five Terna 220-kV substations (OSM). Substations whose names match OpenStreetMap substations are pinned to those positions; everything else is warped between them, so unmatched sites can be ~10 km off (up to ~25 km). Routes are schematic. Status is as drawn in 2023 and has not yet been checked project by project. <a href="sources/links.csv">Lines CSV</a> · <a href="sources/sites.csv">Substations CSV</a> · <a href="sources/plants.csv">Plants CSV</a> · <a href="sources/georef_control_points.csv">Control points</a></p></details>
+      </div>
+    </details>
+
+    <details class="group">
+      <summary>Oil &amp; gas</summary>
+      <div class="body">
+        <label><input type="checkbox" data-layer="prod-oil"><span class="sw dot" style="background:#9d4627"></span>Crude production by area, 2025 (bbl/day)</label>
+        <label><input type="checkbox" data-layer="prod-gas"><span class="sw dot" style="background:#0c7181"></span>Gas production by area, 2025 (million m³/day)</label>
+        <label><input type="checkbox" data-layer="etap-oil"><span class="sw" style="background:#a85a2a55;border:1.5px solid #a85a2a"></span>Oil licence areas (ETAP)</label>
+        <label><input type="checkbox" data-layer="etap-gas"><span class="sw" style="background:#14889255;border:1.5px solid #148892"></span>Gas licence areas (ETAP)</label>
+        <label><input type="checkbox" data-layer="etap-mixed"><span class="sw" style="background:#80589555;border:1.5px solid #805895"></span>Mixed oil-and-gas licence areas (ETAP)</label>
+        <label><input type="checkbox" data-layer="etap-oil-pipes"><span class="sw line" style="background:#9d4627"></span>Oil pipelines (ETAP, 2023 edit)</label>
+        <label><input type="checkbox" data-layer="etap-gas-pipes"><span class="sw line" style="background:#0c7181"></span>Gas pipelines (ETAP, 2023 edit)</label>
+        <label><input type="checkbox" data-layer="etap-gas-project"><span class="sw line" style="background:#638b92"></span>ETAP gas-project route (not confirmed built)</label>
+        <label><input type="checkbox" data-layer="etap-exploration"><span class="sw" style="border:1.5px dashed #716e77"></span>Exploration/prospection titles</label>
+        <label><input type="checkbox" data-layer="etap-wells"><span class="sw dot" style="background:#423c34"></span>1,063 ETAP-mapped well points</label>
+        <label><input type="checkbox" data-layer="osm-gas"><span class="sw line" style="background:#118d9a"></span>Community-mapped OSM gas pipelines (May 2026)</label>
+        <details class="note"><summary>About these layers</summary><p>Production: ONEM "Chiffres clés 2025" PDF p.18, by producing area (offshore areas grouped as ONEM reports them); symbols are placed in the producing area, not at a field. Licence polygons are legal concession areas, not reservoir extents. Well points have no type or status. The pipeline GIS has no operating-status field.</p></details>
+      </div>
+    </details>
+
+    <details class="group">
+      <summary>Context · roads, buildings, sites</summary>
+      <div class="body">
+        
+        <select id="jump" aria-label="Jump to a detailed view" style="margin:4px 0 6px">
+          <option value="">Jump to a detailed view…</option>
+          <option value="32.93,10.46,14">Tataouine town</option>
+          <option value="31.40,9.85,9">Tataouine southern oil &amp; gas fields</option>
+          <option value="35.68,10.10,14">Kairouan</option>
+          <option value="35.16,8.80,14">Kasserine</option>
+          <option value="35.07,9.44,14">Sidi Bouzid</option>
+          <option value="36.85,10.95,11">ELMED Mlaabi (Cap Bon) end</option>
+          <option value="37.25645,9.88744,14">Bizerte refinery</option>
+          <option value="34.267,10.01,13">STEG Skhira project area</option>
+        </select>
+        <label><input type="checkbox" data-layer="roads-major"><span class="sw line" style="background:#b75e31"></span>Major roads (OSM)</label>
+        <label><input type="checkbox" data-layer="roads-secondary"><span class="sw line" style="background:#d99b60"></span>Secondary and tertiary roads</label>
+        <label><input type="checkbox" data-layer="roads-other"><span class="sw line" style="background:#b8ac91"></span>Unclassified roads and tracks</label>
+        <label><input type="checkbox" data-layer="railways"><span class="sw line" style="background:#48575b"></span>Rail corridors</label>
+        <label><input type="checkbox" data-layer="protected"><span class="sw" style="background:#4b9c6533;border:1.5px dashed #337747"></span>National parks and nature reserves (OSM)</label>
+        <label><input type="checkbox" data-layer="ports"><span class="sw dot" style="background:#19539a"></span>Eight OMMP commercial ports</label>
+        <label><input type="checkbox" data-layer="refinery"><span class="sw dot" style="background:#b34234"></span>STIR Bizerte refinery</label>
+        <label><input type="checkbox" data-layer="evidence"><span class="sw" style="border:2px dashed #923b78"></span>Documented supply-disruption cases (historical)</label>
+        <details class="note"><summary>About these layers</summary><p>3,816,415 Microsoft-detected structures are drawn individually where you zoom in; they are structures, not confirmed homes. Ports are approximate points (OMMP Radès coordinates conflict between sources). Disruption cases outline only the governorate of a reported historical event.</p></details>
+      </div>
+    </details>
+
+    <details class="group">
+      <summary>Read cautiously · official references</summary>
+      <div class="body">
+        <small>Sparse mapping is not proof of low access. Census rates, ML footprints, modeled resources and climate are never spatially interchangeable. Night lights, distance to a line or high irradiance do not prove service, interconnection capacity or roof suitability. This atlas is exploratory, not a siting recommendation.</small>
+        <div class="warn"><strong>2024 urban/rural geography:</strong> INS counted households in 2,082 sectors under 279 delegations. <a href="https://ec.europa.eu/eurostat/documents/7870049/23036903/KS-01-26-004-EN-N.pdf/a9203c0d-53be-f7af-73e5-d53e0e7b7a2e?t=1771237274568&amp;version=1.0#page=31" target="_blank" rel="noopener">Published 2024 classification map (Fig. 5.14)</a>; polygons not released as GIS. <a href="sources/ins_2024_sector_urban_rural_steg.csv">Sector counts CSV</a>.</div>
+        <div class="warn"><strong>Olive groves:</strong> <a href="https://www.fao.org/platforms/water-scarcity/Knowledge/knowledge-products/detail/mapping-land-cover-in-tunisia/en" target="_blank" rel="noopener">FAO 2024 land cover</a> totals are shown by governorate; no validated olive-field GIS was found, and OSM orchards are not assumed to be olives.</div>
+        <p class="hint"><a href="sources/SOURCE_INVENTORY.md">Source inventory</a> · <a href="sources/README.md">Methods and caveats</a> · <a href="https://www.etap.com.tn/exploration-production/production-licences/concession-map" target="_blank" rel="noopener">ETAP map</a> · <a href="https://globalwindatlas.info/en/area/Tunisia" target="_blank" rel="noopener">Global Wind Atlas</a></p>
+      </div>
+    </details>
+  </aside>
+
+  <div class="mapwrap">
+    <div id="map"></div>
+  </div>
+</div>
+<script src="vendor/leaflet.js"></script>
+<script src="data/boundaries.js"></script>
+<script src="data/roads.js"></script>
+<script src="data/steg-2023-network.js"></script>
+<script src="data/climate.js"></script>
+<script src="data/pvout-metadata.js"></script>
+<script src="data/wind-metadata.js"></script>
+<script src="data/building-tile-index.js"></script>
+<script src="data/railways.js"></script>
+<script src="data/protected-areas.js"></script>
+<script src="data/energy-sites.js"></script>
+<script src="data/osm-pipelines.js"></script>
+<script src="data/etap-hydrocarbons.js"></script>
+<script src="data/evidence-cases.js"></script>
+<script src="data/fao-olive-area.js"></script>
+<script src="data/round2-layers.js"></script>
+<script src="data/plan-lines.js"></script>
+<script src="data/target-homes.js"></script>
+<script>
+(() => {
+  const map = L.map('map', {preferCanvas:true, zoomControl:false, attributionControl:false});
+  window.tunisiaMap = map;
+  map.setView([34.15,9.55], 6);
+  L.control.zoom({position:'topright'}).addTo(map);
+  L.control.scale({position:'bottomleft',imperial:false,maxWidth:160}).addTo(map);
+  const canvas = L.canvas({padding:.25});
+  const colors = ['#edf7ed','#c6e8d2','#85cfae','#3a9e91','#146b7a','#173e67'];
+  const climateColors = ['#ffffd4','#fed98e','#fe9929','#d95f0e','#993404'];
+  const state = {social:'solid_heat_households',climate:'none',month:'ANN',opacity:.85,bg:'simple'};
+  [['resourceImg',390],['social',410],['climate',415],['protected',420],['licences',425],['roads',430],['power',440],['hydrocarbonLines',445],['borders',450],['evidence',455],['projectLines',458],['footprints',460],['homes',466],['sites',470],['plan',474],['ideas',480],['planTop',490]]
+    .forEach(([name,z])=>{map.createPane(name);map.getPane(name).style.zIndex=z;});
+  const LAYER = {}, PLAN_LAYER = {};
+  const fmt = (v,d=2) => (v===undefined || v===null || Number.isNaN(+v)) ? '—' : Number(v).toLocaleString('en-US',{maximumFractionDigits:d});
+  const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const row = (name,value) => `<div class="popup-row"><span>${esc(name)}</span><b>${esc(value)}</b></div>`;
+  const range = values => [Math.min(...values),Math.max(...values)];
+  const rampIndex=(value,min,max,n)=>Math.min(n-1,Math.max(0,Math.floor((value-min)/(max-min||1)*n)));
+  const $ = id => document.getElementById(id);
+
+  // ---------- governorate shading ----------
+  const govs = window.TUNISIA_BOUNDARIES.governorates;
+  govs.features.forEach(f=>{const p=f.properties;p.solid_heat_households=Math.round(p.households*p.solid_heat_total/100);});
+  const country = L.geoJSON(window.TUNISIA_BOUNDARIES.country,{style:{color:'#33776f',weight:1.4,fillColor:'#f8fbf7',fillOpacity:1},interactive:false,pane:'social',renderer:canvas}).addTo(map);
+  const basemapOn=()=>state.bg!=='plain';
+  const COUNT_KEYS=new Set(['solid_heat_households','households','fao_olive_area']);
+  const socialLabels={solid_heat_households:'Households heating mainly with wood/charcoal',households:'Households',solid_heat_total:'Wood/charcoal main heating',no_heat_energy_total:'No heating energy used',ac_ownership_total:'Air-conditioner ownership',steg_connection_total:'Dwellings connected to STEG',solid_heat_rural:'Rural wood/charcoal heating',ac_ownership_rural:'Rural air-conditioner ownership',steg_connection_rural:'Rural dwellings connected to STEG',rural_household_share:'Rural share of households',fao_olive_area:'FAO mapped olive area'};
+  const unitFor=k=>k==='fao_olive_area'?'km²':COUNT_KEYS.has(k)?'households':'%';
+  const oliveFor=f=>window.TUNISIA_FAO_OLIVE_AREA.by_code[f.properties.code];
+  const socialValue=(f,key)=>key==='fao_olive_area'?oliveFor(f)?.total_km2:f.properties[key];
+  const socialValues=key=>govs.features.map(f=>socialValue(f,key)).filter(v=>Number.isFinite(v));
+  let socialLayer=null, climateLayer=null;
+  function fillOpacity(){ if(state.social==='none')return 0; const base=state.opacity; const withClimate=state.climate!=='none'; if(state.bg==='night')return withClimate?0:Math.min(.16,base*.2); return basemapOn()?(withClimate?.12:base*.45):(withClimate?Math.min(.3,base*.3):base); }
+  function govPopup(f){
+    const p=f.properties, olive=oliveFor(f), n=p.solid_heat_households;
+    return `<div class="popup-title">${esc(p.name)}</div>`+
+      row('Households',fmt(p.households,0))+row('Rural share',fmt(p.rural_household_share,1)+'%')+
+      row('Wood/charcoal main heating',fmt(p.solid_heat_total,1)+'% · '+fmt(n,0)+' hh')+
+      row('  rural / urban',fmt(p.solid_heat_rural,1)+'% / '+fmt(p.solid_heat_urbain,1)+'%')+
+      row('No heating energy used',fmt(p.no_heat_energy_total,1)+'%')+
+      row('Air-conditioner ownership',fmt(p.ac_ownership_total,1)+'%')+
+      row('Dwellings connected to STEG',fmt(p.steg_connection_total,1)+'%')+
+      `<div class="meta">INS 2024 census, governorate aggregation.</div>`+
+      `<div class="napkin"><b>Napkin (planning assumption):</b> a heat-pump + 1-kWp PV + roof package at US$1,500–2,500 for every wood/charcoal-heating household here ≈ <b>US$${fmt(n*1500/1e6,0)}–${fmt(n*2500/1e6,0)} million</b>. See research/round2_napkin.</div>`+
+      (olive?row('FAO olive area',fmt(olive.total_km2,0)+' km²'):'');
+  }
+  function paintSocial(){
+    if(socialLayer)map.removeLayer(socialLayer);
+    const key=state.social;
+    const vals=key==='none'?[0,1]:socialValues(key), [min,max]=range(vals);
+    const sq=COUNT_KEYS.has(key);
+    socialLayer=L.geoJSON(govs,{pane:'borders',renderer:canvas,
+      style:f=>({color:'#41605e',weight:.8,fillColor:key==='none'?'#fff':colors[sq?rampIndex(Math.sqrt(socialValue(f,key)),Math.sqrt(min),Math.sqrt(max),colors.length):rampIndex(socialValue(f,key),min,max,colors.length)],fillOpacity:fillOpacity()}),
+      onEachFeature:(f,layer)=>layer.bindPopup(govPopup(f),{maxWidth:330})
+    }).addTo(map);
+    updateLegend();
+  }
+  // ---------- resource / climate ----------
+  const MONTHS=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  function paintClimate(){
+    if(climateLayer)map.removeLayer(climateLayer);
+    climateLayer=null;
+    const key=state.climate, month=state.month;
+    $('month').disabled=key.startsWith('WIND');
+    // Raster overlays sit below the shared vector canvas, so the opaque country fill must clear for them.
+    country.setStyle({fillOpacity:(basemapOn()||key==='PVOUT'||key.startsWith('WIND'))?0:1});
+    const op=basemapOn()?.5:.88;
+    if(key==='PVOUT'){
+      const code=month==='ANN'?'ann':String(MONTHS.indexOf(month)+1).padStart(2,'0');
+      climateLayer=L.imageOverlay(`data/pvout-${code}.png`,window.TUNISIA_PVOUT.bounds,{pane:'resourceImg',opacity:op,interactive:false}).addTo(map);
+    } else if(key.startsWith('WIND')){
+      const w=key==='WIND_CF'?'cf':'ws100';
+      climateLayer=L.imageOverlay(`data/wind-${w}.png`,window.TUNISIA_WIND.bounds,{pane:'resourceImg',opacity:op,interactive:false}).addTo(map);
+    } else if(key!=='none'){
+      const features=window.TUNISIA_CLIMATE[key].features;
+      const [min,max]=range(features.map(f=>f.properties[month]));
+      climateLayer=L.geoJSON(window.TUNISIA_CLIMATE[key],{pane:'climate',renderer:canvas,
+        style:f=>({stroke:false,fillColor:climateColors[rampIndex(f.properties[month],min,max,climateColors.length)],fillOpacity:basemapOn()?.45:.85}),
+        onEachFeature:(f,layer)=>layer.bindPopup(`<div class="popup-title">NASA POWER climate cell</div>${row(climateLabel(key),fmt(f.properties[month])+' '+climateUnit(key))}<div class="meta">${month==='ANN'?'Annual':month} 2001–2020 climatology; model grid cell.</div>`)
+      }).addTo(map);
+    }
+    paintSocial();
+  }
+  const climateLabel=k=>({T2M:'Mean air temperature',PRECTOTCORR:'Precipitation',ALLSKY_SFC_SW_DWN:'Solar irradiance',PVOUT:'Solar PV potential',WIND_CF:'Wind capacity factor (gross, modeled)',WIND_WS100:'Wind speed at 100 m'}[k]);
+  const climateUnit=k=>({T2M:'°C',PRECTOTCORR:'mm/day',ALLSKY_SFC_SW_DWN:'kWh/m²/day',PVOUT:'kWh/kWp/day',WIND_CF:'%',WIND_WS100:'m/s'}[k]);
+
+  // ---------- legend (attribution added first so it stays at the very bottom) ----------
+  L.control.attribution({prefix:'<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>',position:'bottomright'}).addTo(map).addAttribution('INS 2024 · ONEM · NASA POWER · Global Solar Atlas · Global Wind Atlas · Microsoft Buildings · OSM · STEG/EBRD · ETAP · Terna · Eni');
+  const legend=L.control({position:'bottomright'});
+  legend.onAdd=()=>{const el=L.DomUtil.create('div','legend');el.id='legend';L.DomEvent.disableClickPropagation(el);L.DomEvent.disableScrollPropagation(el);return el;};
+  legend.addTo(map);
+  const KEY={
+    'plan-others':['dash','#2f4b7c','Built by others (World Bank, EBRD, ELMED, STEG study)'],'plan-barter':['line','#e0a030','Barter flows (schematic)'],
+    'target-homes':['dot','#c0392b','Target homes (1 dot = 50)'],
+    'prod-oil':['dot','#9d4627','Crude output 2025 (∝ bbl/d)'],'prod-gas':['ring','#0c7181','Gas output 2025 (∝ m³/d)'],
+    'steg23-existing':['line','#d7191c','STEG 2023 lines in service (colour = kV)'],'steg23-planned':['dash','#d7191c','STEG 2023 planned lines'],
+    'steg23-study':['dash','#111111','STEG 2023 lines under study'],'steg23-retire':['dash','#0aa5c2','STEG 2023 lines to retire'],
+    'steg23-sites':['box','#d7191c','STEG 2023 substations'],'steg23-plants':['dot','#1f78d1','STEG 2023 plants'],
+    'osm-gas':['line','#118d9a','OSM gas pipelines'],
+    'etap-oil':['box','#a85a2a','Oil licence areas'],'etap-gas':['box','#148892','Gas licence areas'],'etap-mixed':['box','#805895','Mixed licence areas'],
+    'etap-oil-pipes':['line','#9d4627','Oil pipelines (ETAP)'],'etap-gas-pipes':['line','#0c7181','Gas pipelines (ETAP)'],'etap-gas-project':['dash','#638b92','Gas project route'],
+    'etap-exploration':['box','#716e77','Exploration titles'],'etap-wells':['dot','#423c34','Well points'],
+    'ports':['dot','#19539a','Commercial ports'],'refinery':['dot','#b34234','STIR refinery'],'evidence':['box','#923b78','Disruption cases'],
+    'roads-major':['line','#b75e31','Major roads'],'railways':['dash','#48575b','Rail'],'protected':['box','#337747','Protected areas']
+  };
+  function swatch([shape,color]){
+    if(shape==='line')return `<span class="sw line" style="background:${color}"></span>`;
+    if(shape==='dash')return `<span class="sw line" style="background:repeating-linear-gradient(90deg,${color} 0 6px,transparent 6px 10px)"></span>`;
+    if(shape==='dot')return `<span class="sw dot" style="background:${color}"></span>`;
+    if(shape==='ring')return `<span class="sw dot" style="border:2px solid ${color}"></span>`;
+    if(shape==='diamond')return `<span class="sw" style="background:${color};width:9px;height:9px;transform:rotate(45deg)"></span>`;
+    return `<span class="sw" style="background:${color}33;border:1.5px solid ${color}"></span>`;
+  }
+  function updateLegend(){
+    const el=$('legend'); let html='';
+    const key=state.climate==='none'?state.social:state.climate;
+    if(key!=='none'){
+      let min,max,palette,title,vintage;
+      if(state.climate==='none'){
+        [min,max]=range(socialValues(key)); palette=colors; title=`${socialLabels[key]} (${unitFor(key)})`;
+        vintage=(key==='fao_olive_area'?'FAO 2024 · governorate totals':'INS 2024 · governorate values')+(COUNT_KEYS.has(key)?' · square-root steps':' · equal-interval steps');
+      } else if(key==='PVOUT'){
+        const P=window.TUNISIA_PVOUT; min=P.palette_minimum; max=P.palette_maximum; palette=P.palette; title='Solar PV potential (kWh/kWp/day)';
+        vintage='Global Solar Atlas V2 · '+(state.month==='ANN'?'annual':state.month)+' · common palette across months';
+      } else if(key.startsWith('WIND')){
+        const W=window.TUNISIA_WIND, L2=W.layers[key==='WIND_CF'?'cf':'ws100']; const pct=key==='WIND_CF'?100:1;
+        min=L2.palette_minimum*pct; max=L2.palette_maximum*pct; palette=W.palette; title=climateLabel(key)+' ('+climateUnit(key)+')';
+        vintage='Global Wind Atlas 3 · modeled long-term mean'+(key==='WIND_CF'?' · gross, before losses':'');
+      } else {
+        [min,max]=range(window.TUNISIA_CLIMATE[key].features.map(f=>f.properties[state.month])); palette=climateColors;
+        title=climateLabel(key)+' ('+climateUnit(key)+')'; vintage='NASA POWER · '+(state.month==='ANN'?'annual':state.month)+' 2001–2020';
+      }
+      html+=`<div class="legend-title">${esc(title)}</div><div class="ramp">${palette.map(c=>`<span style="background:${c}"></span>`).join('')}</div><div class="range"><span>${fmt(min,COUNT_KEYS.has(key)?0:2)}</span><span>${fmt(max,COUNT_KEYS.has(key)?0:2)}</span></div><div class="meta">${vintage}</div>`;
+    }
+    const active=Object.keys(KEY).filter(id=>LAYER[id]&&map.hasLayer(LAYER[id]));
+    const planOn=Object.keys(PLAN_LAYER).filter(k=>map.hasLayer(PLAN_LAYER[k]));
+    if(planOn.length){const PC={1:'#3f8f5f',2:'#156f72',3:'#b87b45',4:'#6b6f7a'};
+      html+=`<div class="legend-title" style="margin-top:${html?10:0}px">Our plan (${planOn.length} of 15 lines)</div>`+
+        [[1,'Fix what exists, waste less'],[2,'Deliver plants, add clean power'],[3,'Homes and village water'],[4,'Delivery']]
+          .filter(([p])=>window.TUNISIA_PLAN.lines.some(l=>l.pillar===p&&planOn.includes(l.id)))
+          .map(([p,t])=>`<div class="keyrow"><span class="sw" style="background:${PC[p]};border-radius:6px;width:20px"></span><span>${t}</span></div>`).join('')+
+        `<div class="meta">Badges = line numbers; flowing lines = what we build.</div>`;}
+    if(active.length){html+=`<div class="legend-title" style="margin-top:${html?10:0}px">On the map</div>`+active.map(id=>`<div class="keyrow">${swatch(KEY[id])}<span>${KEY[id][2]}</span></div>`).join('');}
+    el.innerHTML=html; el.style.display=html?'block':'none';
+  }
+
+  // ---------- line & area layers (unchanged sources) ----------
+  function roadLayer(coords,color,weight){const g=L.layerGroup();for(const s of coords){L.polyline(s.map(pt=>[pt[1],pt[0]]),{color,weight,opacity:.78,interactive:false,pane:'roads',renderer:canvas}).addTo(g)}return g;}
+  const roads=window.TUNISIA_ROADS;
+  LAYER['roads-major']=roadLayer(roads[0].coordinates,'#b75e31',1.3);
+  LAYER['roads-secondary']=roadLayer(roads[1].coordinates,'#d99b60',.9);
+  LAYER['roads-other']=roadLayer([...roads[2].coordinates,...roads[3].coordinates],'#b8ac91',.55);
+  LAYER.railways=L.geoJSON(window.TUNISIA_RAILWAYS,{pane:'roads',renderer:canvas,style:{color:'#48575b',weight:1.2,dashArray:'5 3',opacity:.88},interactive:false});
+  LAYER.protected=L.geoJSON(window.TUNISIA_OSM_PROTECTED,{pane:'protected',renderer:canvas,style:{color:'#337747',weight:1.2,fillColor:'#4b9c65',fillOpacity:.14,dashArray:'3 3'},
+    onEachFeature:(f,l)=>l.bindPopup(`<div class="popup-title">${f.properties.kind==='national_park'?'OSM national park':'OSM nature reserve'}</div>${row('OSM ID',f.properties.osm_id)}<div class="meta">Geofabrik/OSM 25 Sep 2026; contextual screen, not a legal permitting boundary.</div>`)});
+  // ---------- STEG 2023 network, digitised from the official vector PDF ----------
+  const S23=window.TUNISIA_STEG_2023;
+  const KVC={'400':'#111111','225':'#d7191c','150':'#0aa5c2','90':'#2e9e3a','hvdc':'#7b3fa0'};
+  const KVW={'400':3.2,'225':2.4,'150':1.8,'90':1.3,'hvdc':2.4};
+  const DASH={existing:null,projet:'7 5',etude:'2 5 9 5',declasser:'1 5'};
+  const kvText=kv=>kv==='hvdc'?'HVDC cable':kv+' kV';
+  const s23LinkPopup=p=>`<div class="popup-title">${esc(p.name)}</div>${row('Voltage',kvText(p.kv))}${row('Status on STEG 2023 map',p.status_text)}${row('Circuits',p.circuits==='double'?'double circuit':'single circuit')}${row('Length as drawn',fmt(p.length_km_schematic,0)+' km (schematic)')}<div class="meta">Digitised from STEG's 2023 production and transport map. The route is drawn, not surveyed; status not yet verified project by project.</div>`;
+  const s23Lines=statuses=>L.geoJSON(S23.links,{filter:f=>statuses.includes(f.properties.status),pane:'projectLines',renderer:canvas,
+    style:f=>{const p=f.properties;return {color:KVC[p.kv],weight:KVW[p.kv]+(p.circuits==='double'?1.3:0),opacity:p.status==='declasser'?.6:.93,dashArray:DASH[p.status],lineCap:'butt'};},
+    onEachFeature:(f,l)=>l.bindPopup(s23LinkPopup(f.properties))});
+  LAYER['steg23-existing']=s23Lines(['existing']);
+  LAYER['steg23-planned']=s23Lines(['projet']);
+  LAYER['steg23-study']=s23Lines(['etude']);
+  LAYER['steg23-retire']=s23Lines(['declasser']);
+  const levelText=lv=>Object.entries(lv).map(([k,v])=>`${k} kV ${v==='projet'?'(planned)':'(existing)'}`).join(' · ');
+  LAYER['steg23-sites']=L.layerGroup(S23.sites.features.map(f=>{
+    const p=f.properties,[lon,lat]=f.geometry.coordinates,kv=String(p.max_kv),sz=kv==='400'?11:kv==='225'?9:8;
+    const lv=Object.entries(p.levels), ex=lv.filter(([,v])=>v==='existing').map(([k])=>k), pl=lv.filter(([,v])=>v==='projet').map(([k])=>k);
+    const fillKv=ex.length?ex.sort((a,b)=>b-a)[0]:null, ringKv=pl.length?pl.sort((a,b)=>b-a)[0]:null;
+    const style=`display:block;box-sizing:border-box;width:${sz}px;height:${sz}px;background:${fillKv?KVC[fillKv]:'#fff'};border:${ringKv?'2.5px solid '+KVC[ringKv]:'1px solid #fff'};`;
+    return L.marker([lat,lon],{pane:'sites',icon:L.divIcon({className:'s23-site',html:`<i style="${style}"></i>`,iconSize:[sz,sz]}),keyboard:false})
+      .bindTooltip(esc(p.name||'unnamed'),{direction:'top',offset:[0,-4]})
+      .bindPopup(`<div class="popup-title">${esc(p.name||'Unnamed substation')}</div>${row('Voltage levels',levelText(p.levels))}${row('Status',p.status)}<div class="meta">Position: ${esc(p.position)}.</div><div class="meta">STEG 2023 map; ${p.region==='main'?'main map':p.region+' inset'}.</div>`);
+  }));
+  LAYER['steg23-labels']=L.layerGroup(S23.sites.features.filter(f=>f.properties.name).map(f=>{const [lon,lat]=f.geometry.coordinates;
+    return L.marker([lat,lon],{pane:'sites',interactive:false,keyboard:false,icon:L.divIcon({className:'s23-label',html:`<span>${esc(f.properties.name)}</span>`,iconSize:[0,0]})});}));
+  const OWNC={existing:'#222',steg_project:'#1f78d1',ipp_project:'#8c5a2b'};
+  const TECHG={wind:'W',pv:'PV',thermal:'T',thermal_large:'T',combined_cycle:'CC',gas_turbine:'GT',steam:'ST',hydro:'H',converter:'AC/DC'};
+  // plants placed at the same point (e.g. a PV and a wind project at one substation) are fanned out so none is hidden
+  const s23Stack={};
+  LAYER['steg23-plants']=L.layerGroup(S23.plants.features.map(f=>{const p=f.properties,[lon,lat]=f.geometry.coordinates,c=OWNC[p.owner]||'#222';
+    const k=lon.toFixed(4)+','+lat.toFixed(4), n=(s23Stack[k]=(s23Stack[k]||0)+1)-1;
+    return L.marker([lat,lon],{pane:'sites',icon:L.divIcon({className:'s23-plant',html:`<b style="background:${c}">${TECHG[p.tech]||'?'}</b>`,iconSize:[18,13],iconAnchor:[9-20*n,6]}),keyboard:false})
+      .bindTooltip(`${esc(p.name||'unnamed')} · ${esc(p.tech_text)} · ${esc(p.owner_text)}`,{direction:'top'})
+      .bindPopup(`<div class="popup-title">${esc(p.name||'Unnamed plant')}</div>${row('Technology',p.tech_text)}${row('Owner / status',p.owner_text)}${p.units_drawn>1?row('Units drawn',p.units_drawn):''}<div class="meta">Name from ${esc(p.name_source)}. Icon position on the STEG 2023 map, warped; no capacity is given on the map.</div>`);
+  }));
+  LAYER['osm-gas']=L.geoJSON(window.TUNISIA_OSM_PIPELINES,{pane:'power',renderer:canvas,style:{color:'#118d9a',weight:2,opacity:.82},
+    onEachFeature:(f,l)=>l.bindPopup(`<div class="popup-title">OSM-tagged gas pipeline</div>${row('Substance tag',f.properties.substance||'gas')}${f.properties.name?row('Name',f.properties.name):''}${f.properties.operator?row('Operator tag',f.properties.operator):''}<div class="meta">OSM May 2026; community geometry.</div>`)});
+  const etap=window.TUNISIA_ETAP_HYDROCARBONS, etapUrl=etap.source_url;
+  const licenceKinds={'etap-oil':['PRODUCTION OIL LICENCE','UNDEVELOPED OIL LICENCE'],'etap-gas':['PRODUCTION GAS LICENCE','UNDEVELOPED GAS LICENCE'],'etap-mixed':['PRODUCTION OIL& GAS LICENCE']};
+  const licenceColors={'etap-oil':'#a85a2a','etap-gas':'#148892','etap-mixed':'#805895'};
+  for(const [id,types] of Object.entries(licenceKinds)){
+    LAYER[id]=L.geoJSON(etap.licences,{filter:f=>types.includes(f.properties.Type),pane:'licences',renderer:canvas,
+      style:f=>({color:licenceColors[id],weight:1.55,fillColor:licenceColors[id],fillOpacity:.095,opacity:.9,dashArray:f.properties.Type.startsWith('UNDEVELOPED')?'4 3':null}),
+      onEachFeature:(f,l)=>l.bindPopup(`<div class="popup-title">${esc(f.properties.NAME)} · ETAP licence area</div>${row('Licence category',f.properties.Type)}${row('Reported area',f.properties.AREA_KM_+' km²')}<div class="meta">Official ETAP GIS (last edit 13 Mar 2026). Legal boundary, not reservoir, well pads, output or status.</div><a href="${etapUrl}" target="_blank" rel="noopener">ETAP source map</a>`)});
+  }
+  const pipeKinds={'etap-oil-pipes':'Oleoduc','etap-gas-pipes':'Gazoduc','etap-gas-project':'GasProject'};
+  for(const [id,kind] of Object.entries(pipeKinds)){
+    LAYER[id]=L.geoJSON(etap.pipelines,{filter:f=>f.properties.Type===kind,pane:'hydrocarbonLines',renderer:canvas,
+      style:{color:kind==='Oleoduc'?'#9d4627':kind==='GasProject'?'#638b92':'#0c7181',weight:kind==='GasProject'?2:2.5,opacity:.9,dashArray:kind==='GasProject'?'6 5':null},
+      onEachFeature:(f,l)=>l.bindPopup(`<div class="popup-title">${esc(f.properties.Nom?.trim()||'Unnamed ETAP route')}</div>${row('ETAP feature type',f.properties.Type)}${f.properties['Ø']?row('Diameter (source tag)',f.properties['Ø']):''}<div class="meta">ETAP pipeline GIS, last edited 14 Feb 2023; indicative geometry; ${kind==='GasProject'?'explicitly a project, not built.':'operating status not supplied.'}</div><a href="${etapUrl}" target="_blank" rel="noopener">ETAP source map</a>`)});
+  }
+  LAYER['etap-exploration']=L.geoJSON(etap.titles,{pane:'licences',renderer:canvas,style:{color:'#716e77',weight:1,fillColor:'#716e77',fillOpacity:.035,dashArray:'4 4'},
+    onEachFeature:(f,l)=>l.bindPopup(`<div class="popup-title">${esc(f.properties.Nom)} · hydrocarbon title</div>${row('Type',f.properties.TYP||'—')}${row('Source validity note',f.properties.VALIDITY||'—')}<div class="meta">Exploration/prospection title, not a producing field (ETAP, last edit 2 Apr 2026).</div><a href="${etapUrl}" target="_blank" rel="noopener">ETAP source map</a>`)});
+  LAYER['etap-wells']=L.geoJSON(etap.wells,{pane:'sites',renderer:canvas,
+    pointToLayer:(f,ll)=>L.circleMarker(ll,{pane:'sites',renderer:canvas,radius:2.5,color:'#fff',weight:.5,fillColor:'#423c34',fillOpacity:.8}),
+    onEachFeature:(f,l)=>l.bindPopup(`<div class="popup-title">ETAP-mapped well: ${esc(f.properties.name||'unnamed')}</div>${row('ETAP feature ID',f.properties.FID)}<div class="meta">No oil/gas type, output or status in the source record.</div><a href="${etapUrl}" target="_blank" rel="noopener">ETAP source map</a>`)});
+  function siteLayer(items,color,radius,kind){
+    const g=L.layerGroup();
+    for(const site of items){
+      const [lon,lat]=site.coordinates, url=site.source||site.official_facility_source;
+      L.circleMarker([lat,lon],{pane:'sites',radius,color:'#fff',weight:1.7,fillColor:color,fillOpacity:.95,renderer:canvas})
+        .bindPopup(`<div class="popup-title">${esc(site.name)}</div>${row('Type',kind)}${row('Role',site.role)}<div class="meta">${kind==='Commercial port'?'OMMP-listed; approximate point.':'STIR facility; point from OSM-mapped refinery.'}</div><a href="${esc(url)}" target="_blank" rel="noopener">Source</a>${site.conflicting_current_page?'<div class="meta">Radès position conflicts with OMMP’s current webpage; the 2017 OMMP memorandum is used.</div>':''}`).addTo(g);
+    }
+    return g;
+  }
+  LAYER.ports=siteLayer(window.TUNISIA_ENERGY_SITES.ports,'#19539a',5,'Commercial port');
+  LAYER.refinery=siteLayer(window.TUNISIA_ENERGY_SITES.refineries,'#b34234',7,'Oil refinery');
+  LAYER.evidence=L.geoJSON(govs,{filter:f=>window.TUNISIA_EVIDENCE_CASES.cases.some(c=>c.governorate_code===f.properties.code),pane:'evidence',renderer:canvas,
+    style:{color:'#923b78',weight:2.3,dashArray:'5 4',fillColor:'#b95d9c',fillOpacity:.07},
+    onEachFeature:(f,l)=>{const cases=window.TUNISIA_EVIDENCE_CASES.cases.filter(c=>c.governorate_code===f.properties.code);
+      l.bindPopup(`<div class="popup-title">${esc(f.properties.name)} · documented cases</div>`+cases.map(c=>`<div class="meta"><strong>${esc(c.title)}</strong></div>${row('Dates',c.event_start+' to '+c.event_end)}${row('Mapped precision',c.map_precision)}<div class="meta">${esc(c.finding)}</div><a href="${esc(c.source_url)}" target="_blank" rel="noopener">Official source and page</a>`).join('<hr>'));}});
+
+  // ---------- Round 2 layers ----------
+  const R2=window.TUNISIA_ROUND2.features;
+  function productionLayer(kind){
+    const g=L.layerGroup(), field=kind==='oil'?'oil_bpd_2025':'gas_mm3d_2025';
+    R2.filter(f=>f.properties.layer==='production'&&f.properties[field]).forEach(f=>{
+      const p=f.properties,[lon,lat]=f.geometry.coordinates,v=p[field];
+      const radius=kind==='oil'?Math.sqrt(v)/4.2:Math.sqrt(v)*21;
+      const label=kind==='oil'?`${fmt(v,0)} bbl/d`:`${fmt(v,2)} Mm³/d`;
+      L.circleMarker([lat,lon],{pane:'sites',renderer:canvas,radius,color:kind==='oil'?'#fff':'#0c7181',weight:kind==='oil'?1.5:3,fillColor:'#9d4627',fillOpacity:kind==='oil'?.75:0})
+        .bindTooltip(label,{permanent:true,direction:kind==='oil'?'right':'left',className:'prod-label'+(kind==='gas'?' gas':''),offset:[kind==='oil'?radius:-radius,0]})
+        .bindPopup(`<div class="popup-title">${esc(p.name)}</div>${row('Crude 2024 → 2025',fmt(p.oil_bpd_2024,0)+' → '+fmt(p.oil_bpd_2025,0)+' bbl/d')}${p.gas_mm3d_2025?row('Gas 2024 → 2025',fmt(p.gas_mm3d_2024)+' → '+fmt(p.gas_mm3d_2025)+' Mm³/d'):''}<div class="meta">${esc(p.locator)}. Symbol placed in the producing area, not at a specific field. National 2025: 25,421 bbl/d crude, 3.5 Mm³/d gas.</div>`)
+        .addTo(g);
+    });
+    return g;
+  }
+  LAYER['prod-oil']=productionLayer('oil');
+  LAYER['prod-gas']=productionLayer('gas');
+  // ---------- our plan (v4, 5 Nov 2026): the 15 Round 2 lines, projects by others, barter flows, target homes ----------
+  const PLAN=window.TUNISIA_PLAN, TH=window.TUNISIA_TARGET_HOMES;
+  const PCOL={1:'#3f8f5f',2:'#156f72',3:'#b87b45',4:'#6b6f7a'};
+  const planSvg=L.svg({pane:'plan',padding:.5});
+  const pin=(id,col)=>L.divIcon({className:'',html:`<span class="plan-pin" style="color:${col}"><i></i><b style="background:${col}">${id}</b></span>`,iconSize:[36,20],iconAnchor:[18,10]});
+  const NATIONAL_AT={L2:[36.55,11.95],L12:[36.15,11.95],L14:[35.75,11.95],L15:[35.35,11.95]};
+  function planInfo(ln,sub){
+    return `<div class="popup-title"><span style="display:inline-block;background:${PCOL[ln.pillar]};color:#fff;border-radius:8px;padding:1px 7px;margin-right:5px">${ln.id}</span>${esc(ln.short)}</div>`+
+      (sub?`<div class="meta" style="margin:0 0 4px"><b>${esc(sub)}</b></div>`:'')+`<div class="meta" style="margin:0 0 5px">${esc(ln.what)}</div>`+
+      row('Base cost (2026 US$)','US$'+ln.cost+' m')+row('When',ln.when)+row('2036 result (modeled)',ln.result)+
+      `<div class="meta">${esc(PLAN.pillars[ln.pillar])}${ln.national?' · national measure, no single site':''}.</div>`+(ln.note?`<div class="meta">${esc(ln.note)}</div>`:'');
+  }
+  function delegPopup(p){
+    return `<div class="popup-title">${esc(p.delegation)} · ${esc(p.governorate)}</div>`+row('Homes offering',p.wave)+
+      row('Homes heating mainly with wood (2024)',fmt(p.wood_homes,0)+' ('+fmt(p.wood_share*100,0)+'%)')+row('Target homes',fmt(p.target_homes,0))+
+      row('Detected buildings',fmt(p.buildings,0))+row('Median distance to a substation',fmt(p.median_km_to_substation,1)+' km')+
+      row('Buildings > 25 km from one',fmt((p.share_buildings_over_25km||0)*100,0)+'%')+`<div class="meta">${esc(TH.meta.caveat)}</div>`;
+  }
+  const planList=$('plan-list');
+  for(const pil of [1,2,3,4]){
+    const items=PLAN.lines.filter(l=>l.pillar===pil);
+    planList.insertAdjacentHTML('beforeend',`<div class="plan-head"><i style="background:${PCOL[pil]}"></i>${esc(PLAN.pillars[pil])}</div><div class="plan-grid">`+
+      items.map(l=>`<label title="${esc(l.what)}"><input type="checkbox" data-layer="plan-${l.id}"><b style="color:${PCOL[pil]}">${l.id}</b>&nbsp;${esc(l.short)}</label>`).join('')+'</div>');
+  }
+  for(const ln of PLAN.lines){
+    const col=PCOL[ln.pillar], g=L.featureGroup();
+    for(const seg of (ln.lines||[])){
+      const ll=seg.c.map(([x,y])=>[y,x]), w=seg.kv==='400'?5.5:4;
+      L.polyline(ll,{renderer:planSvg,pane:'plan',color:'#fff',weight:w+4,opacity:.95,interactive:false}).addTo(g);
+      L.polyline(ll,{renderer:planSvg,pane:'plan',color:col,weight:w,opacity:1,className:'plan-flow'}).bindPopup(planInfo(ln,seg.label)).addTo(g);
+    }
+    if(ln.areas==='target_delegations'){
+      for(const wave of ['south','interior']){
+        const fc={type:'FeatureCollection',features:TH.delegations.features.filter(f=>f.properties.wave.startsWith(wave))};
+        const lay=L.geoJSON(fc,{renderer:planSvg,pane:'plan',style:{color:col,weight:2.2,opacity:.95,fillColor:col,fillOpacity:wave==='south'?.16:.1,dashArray:wave==='interior'?'7 5':null},
+          onEachFeature:(f,l)=>l.bindPopup(delegPopup(f.properties))}).addTo(g);
+        L.marker(lay.getBounds().getCenter(),{pane:'planTop',icon:pin(ln.id,col),keyboard:false}).bindTooltip(wave==='south'?'All wood-heating homes, from 2027':'Delegations where at least 65% heat with wood, from 2029',{direction:'top',offset:[0,-10]}).bindPopup(planInfo(ln,wave==='south'?'South: Tataouine, Medenine, Kebili':'Interior: Kairouan, Kasserine, Sidi Bouzid')).addTo(g);
+      }
+    }
+    if(ln.gov_codes){
+      const lay=L.geoJSON(govs,{filter:f=>ln.gov_codes.includes(String(f.properties.code)),renderer:planSvg,pane:'plan',
+        style:{color:'#2f6db5',weight:2.6,dashArray:'1 7',lineCap:'round',fillColor:'#2f6db5',fillOpacity:.08}}).bindPopup(planInfo(ln)).addTo(g);
+      const c13=lay.getBounds().getCenter();
+      L.marker([c13.lat+.25,c13.lng-.55],{pane:'planTop',icon:pin(ln.id,col),keyboard:false}).bindTooltip('About 300 village systems in these three governorates',{direction:'top',offset:[0,-10]}).bindPopup(planInfo(ln)).addTo(g);
+    }
+    (ln.points||[]).forEach(([c,label])=>L.marker([c[1],c[0]],{pane:'planTop',icon:pin(ln.id,col),keyboard:false}).bindTooltip(esc(label),{direction:'top',offset:[0,-10]}).bindPopup(planInfo(ln,label)).addTo(g));
+    if(ln.national){
+      L.geoJSON(window.TUNISIA_BOUNDARIES.country,{renderer:planSvg,pane:'plan',interactive:false,style:{color:col,weight:7,opacity:.3,fill:false}}).addTo(g);
+      L.marker(NATIONAL_AT[ln.id],{pane:'planTop',icon:pin(ln.id,col),keyboard:false}).bindTooltip(esc(ln.short)+' · national measure, no single site',{direction:'left',offset:[-14,0]}).bindPopup(planInfo(ln)).addTo(g);
+    }
+    PLAN_LAYER[ln.id]=g; LAYER['plan-'+ln.id]=g;
+  }
+  // projects that others fund or plan, which our lines build on
+  LAYER['plan-others']=L.featureGroup(PLAN.others.map(o=>{
+    const ll=o.coords.map(([x,y])=>[y,x]), col=o.who==='ELMED'?'#6b3fa0':(o.who==='STEG study'?'#4a4a4a':'#2f4b7c');
+    return L.featureGroup([L.polyline(ll,{renderer:planSvg,pane:'plan',color:'#fff',weight:7,opacity:.85,interactive:false}),
+      L.polyline(ll,{renderer:planSvg,pane:'plan',color:col,weight:3.4,lineCap:'round',dashArray:o.status==='etude'?'2 8':(o.who==='ELMED'?null:'10 6')})
+        .bindPopup(`<div class="popup-title">${esc(o.who)}</div><div class="meta">${esc(o.what)}</div><div class="meta">Not in our budget; geometry from the digitised STEG 2023 map.</div>`)]);}));
+  // barter flows: schematic arrows, two directions per partner
+  function arrowLine(c,off,col,label){
+    const [a,b]=c, lat=(a[1]+b[1])/2, cl=Math.cos(lat*Math.PI/180), dx=(b[0]-a[0])*cl, dy=b[1]-a[1], n=Math.hypot(dx,dy)||1;
+    const ox=-dy/n*off/cl, oy=dx/n*off;
+    const p=[[a[1]+oy,a[0]+ox],[b[1]+oy,b[0]+ox]], deg=Math.atan2(dx,dy)*180/Math.PI;
+    const tip=[p[0][0]+(p[1][0]-p[0][0])*.8,p[0][1]+(p[1][1]-p[0][1])*.8];
+    return L.featureGroup([L.polyline(p,{renderer:planSvg,pane:'plan',color:'#fff',weight:8,opacity:.8,interactive:false}),
+      L.polyline(p,{renderer:planSvg,pane:'plan',color:col,weight:4.5,className:'plan-flow'}).bindPopup(`<div class="popup-title">Barter flow</div><div class="meta">${esc(label)}</div><div class="meta">Schematic: direction and season, not a cable route.</div>`),
+      L.marker(tip,{pane:'planTop',interactive:false,keyboard:false,icon:L.divIcon({className:'',html:`<div class="plan-arrow" style="color:${col};transform:rotate(${deg}deg)"></div>`,iconSize:[14,14],iconAnchor:[7,7]})})]);
+  }
+  LAYER['plan-barter']=L.featureGroup(PLAN.barter.map(b=>arrowLine(b.c,.06,b.id.endsWith('in')?'#e0a030':'#2f6db5',b.label)));
+  // homes programme targets: dots on detected buildings, coloured by distance to the nearest known substation
+  const HCOL=['#2e8b57','#d98a0b','#c0392b'];
+  LAYER['target-homes']=L.featureGroup([
+    L.geoJSON(TH.delegations,{pane:'homes',renderer:canvas,filter:f=>f.properties.target_homes>0,style:{color:'#6d5a3a',weight:.8,opacity:.7,fillOpacity:0},onEachFeature:(f,l)=>l.bindPopup(delegPopup(f.properties))}),
+    ...TH.dots.map(([x,y,k])=>L.circleMarker([y,x],{pane:'homes',renderer:canvas,radius:2.6,stroke:false,fillColor:HCOL[k],fillOpacity:.85,interactive:false}))]);
+  // card for step-through recording
+  const planCard=L.control({position:'topleft'});
+  planCard.onAdd=()=>{const el=L.DomUtil.create('div','plan-card');el.id='plan-card';L.DomEvent.disableClickPropagation(el);return el;};
+  planCard.addTo(map);
+  function showCard(ln){
+    $('plan-card').innerHTML=ln?`<div><span class="tag" style="background:${PCOL[ln.pillar]}">${ln.id}</span><span class="ttl">${esc(ln.short)}</span></div><div class="sm">${esc(PLAN.pillars[ln.pillar])}</div>`+
+      `<div style="margin:6px 0">${esc(ln.what)}</div><div class="kv"><span>Base cost</span><b>US$${ln.cost} m</b></div><div class="kv"><span>When</span><b>${esc(ln.when)}</b></div><div class="kv"><span>2036 result</span><b>${esc(ln.result)}</b></div>${ln.note?`<div class="sm">${esc(ln.note)}</div>`:''}`:'';
+  }
+  const PLAN_IDS=PLAN.lines.map(l=>l.id); let planStep=-1;
+  function planOnly(id){
+    PLAN_IDS.forEach(k=>setLayer('plan-'+k,k===id));
+    const ln=PLAN.lines.find(l=>l.id===id); showCard(ln); planStep=PLAN_IDS.indexOf(id);
+    const b=ln.national?country.getBounds():PLAN_LAYER[id].getBounds();
+    if(b.isValid())map.flyToBounds(ln.national?b:b.pad(.7),{padding:[30,30],maxZoom:9,duration:1.1});
+    updateLegend();
+  }
+  $('plan-next').addEventListener('click',()=>planOnly(PLAN_IDS[(planStep+1)%PLAN_IDS.length]));
+  $('plan-prev').addEventListener('click',()=>planOnly(PLAN_IDS[(planStep-1+PLAN_IDS.length)%PLAN_IDS.length]));
+  $('plan-all').addEventListener('click',()=>{PLAN_IDS.forEach(k=>setLayer('plan-'+k,true));showCard(null);planStep=-1;updateLegend();});
+  $('plan-none').addEventListener('click',()=>{PLAN_IDS.forEach(k=>setLayer('plan-'+k,false));showCard(null);planStep=-1;updateLegend();});
+
+  // ---------- basemap & footprints ----------
+  // backgrounds (v4): cached NASA GIBS tiles for Tunisia + Sicily, or online OpenStreetMap
+  const TILE_BOUNDS=L.latLngBounds([[29.8,6.5],[38.6,14.0]]);
+  const BG={
+    relief:L.tileLayer('data/tiles/relief/{z}/{x}/{y}.jpg',{minNativeZoom:3,maxNativeZoom:8,maxZoom:18,bounds:TILE_BOUNDS,pane:'tilePane',opacity:.55,attribution:'Relief: NASA GIBS (ASTER GDEM)'}),
+    night:L.tileLayer('data/tiles/night/{z}/{x}/{y}.png',{minNativeZoom:3,maxNativeZoom:8,maxZoom:18,bounds:TILE_BOUNDS,pane:'tilePane',attribution:'Night lights: NASA Black Marble 2016 (GIBS)'}),
+    simple:L.tileLayer('data/tiles/simple/{z}/{x}/{y}.png',{minNativeZoom:3,maxNativeZoom:9,maxZoom:18,bounds:TILE_BOUNDS,pane:'tilePane',attribution:'Land/water: &copy; OpenStreetMap contributors via NASA GIBS'}),
+    osm:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,pane:'tilePane',attribution:'Street map: Esri, HERE, Garmin, USGS, NGA, EPA, USDA, NPS'})
+  };
+  const basemapStatus=$('basemap-status');
+  BG.osm.on('load',()=>{if(state.bg==='osm')basemapStatus.textContent='Esri street map loaded.'});
+  BG.osm.on('tileerror',()=>{if(state.bg==='osm')basemapStatus.textContent='Street-map tiles could not load (offline?). The simple, terrain and night maps work offline.'});
+  function paintBackground(){
+    for(const [k,layer] of Object.entries(BG)){ if(k===state.bg){if(!map.hasLayer(layer))layer.addTo(map);} else if(map.hasLayer(layer))map.removeLayer(layer); }
+    map.getContainer().style.background=state.bg==='night'?'#05070d':(state.bg==='relief'?'#eef3f4':(state.bg==='simple'?'#cfe2e9':'#e5ece8'));
+    if(state.bg!=='osm')basemapStatus.textContent=state.bg==='simple'?'Simple map: OpenStreetMap land and water via NASA GIBS (cached).':state.bg==='plain'?'Simple, terrain and night tiles are cached; only the street map needs the internet.':(state.bg==='relief'?'Shaded relief: NASA ASTER GDEM via GIBS (cached).':'Night lights 2016: NASA Black Marble via GIBS (cached). Brightness ≠ electricity access.');
+    else basemapStatus.textContent='Loading the online Esri street map…';
+    paintClimate();
+  }
+  const footprintGroup=L.layerGroup(); LAYER.footprints=footprintGroup;
+  const footprintIndex=window.TUNISIA_BUILDING_TILE_INDEX, footprintCache=new Map(), footprintLoading=new Set();
+  let footprintRefreshTimer=null;
+  const statusControl=L.control({position:'bottomleft'});
+  statusControl.onAdd=()=>{const el=L.DomUtil.create('div','status');el.id='building-status';L.DomEvent.disableClickPropagation(el);return el;};
+  statusControl.addTo(map);
+  const setBuildingStatus=m=>{$('building-status').textContent=m;};
+  window.receiveBuildingsTile=(key,footprints)=>{footprintLoading.delete(key);footprintCache.delete(key);footprintCache.set(key,footprints);while(footprintCache.size>28)footprintCache.delete(footprintCache.keys().next().value);clearTimeout(footprintRefreshTimer);footprintRefreshTimer=setTimeout(refreshFootprints,70);};
+  function loadFootprintTile(key){return;   /* deck copy: building footprints are not included */if(footprintCache.has(key)||footprintLoading.has(key))return;footprintLoading.add(key);const s=document.createElement('script');s.src=`data/building-tiles/${key}.js`;s.onload=()=>s.remove();s.onerror=()=>{footprintLoading.delete(key);s.remove();setBuildingStatus('A local footprint tile failed to load.');};document.body.appendChild(s);}
+  function refreshFootprints(){
+    footprintGroup.clearLayers();
+    if(!map.hasLayer(footprintGroup)){setBuildingStatus('');return;}
+    if(map.getZoom()<13){setBuildingStatus('');return;}
+    const b=map.getBounds(), keys=[]; let available=0;
+    for(let x=Math.floor(b.getWest()*20);x<=Math.floor(b.getEast()*20);x++)for(let y=Math.floor(b.getSouth()*20);y<=Math.floor(b.getNorth()*20);y++){const k=`${x}_${y}`,c=footprintIndex.counts[k]||0;if(c){keys.push(k);available+=c;}}
+    if(!keys.length){setBuildingStatus('No detected footprints in view (not proof of no buildings).');return;}
+    if(available>90000){setBuildingStatus(`${fmt(available,0)} footprints here; zoom in further to draw them all.`);return;}
+    keys.forEach(loadFootprintTile);
+    let drawn=0;
+    for(const key of keys){const data=footprintCache.get(key);if(!data)continue;const [x,y]=key.split('_').map(Number),west=x/20,south=y/20;
+      for(const [multi,coordinates] of data){for(const poly of (multi?coordinates:[coordinates])){L.polygon(poly.map(r=>r.map(([u,v])=>[south+v/100000,west+u/100000])),{color:'#523a85',weight:.45,fillColor:'#7658b2',fillOpacity:.48,pane:'footprints',renderer:canvas,interactive:false}).addTo(footprintGroup);}drawn++;}}
+    setBuildingStatus(drawn<available?`Loading footprints: ${fmt(drawn,0)} / ${fmt(available,0)}`:`${fmt(drawn,0)} detected building footprints in view`);
+  }
+  map.on('moveend zoomend',refreshFootprints);
+
+  // ---------- layer toggles ----------
+  const boxes=[...document.querySelectorAll('input[data-layer]')];
+  const boxFor=id=>boxes.find(b=>b.dataset.layer===id);
+  function setLayer(id,on){
+    const layer=LAYER[id]; if(!layer)return;
+    const box=boxFor(id); if(box)box.checked=on;
+    if(on&&!map.hasLayer(layer))layer.addTo(map); else if(!on&&map.hasLayer(layer))map.removeLayer(layer);
+    if(id==='footprints')refreshFootprints();
+  }
+  boxes.forEach(b=>b.addEventListener('change',e=>{setLayer(b.dataset.layer,e.target.checked);updateLegend();}));
+  $('social').addEventListener('change',e=>{state.social=e.target.value;paintSocial();});
+  $('background').addEventListener('change',e=>{state.bg=e.target.value;paintBackground();});
+  $('climate').addEventListener('change',e=>{state.climate=e.target.value;paintClimate();});
+  $('month').addEventListener('change',e=>{state.month=e.target.value;if(state.climate!=='none')paintClimate();});
+  $('opacity').addEventListener('input',e=>{state.opacity=+e.target.value;paintSocial();});
+  $('jump').addEventListener('change',e=>{if(e.target.value){const [lat,lon,z]=e.target.value.split(',').map(Number);map.setView([lat,lon],z||13);}});
+
+  // ---------- measure tool ----------
+  const tools=L.control({position:'topright'});
+  tools.onAdd=()=>{const el=L.DomUtil.create('div','tools');el.innerHTML='<button id="measure-btn" title="Click points on the map to measure distance; click the button again to clear">📏 Measure</button><div class="measure-readout" id="measure-readout"></div>';L.DomEvent.disableClickPropagation(el);return el;};
+  tools.addTo(map);
+  let measuring=false, mPts=[], mLine=null, mMarks=L.layerGroup().addTo(map);
+  function clearMeasure(){mPts=[];mMarks.clearLayers();if(mLine){map.removeLayer(mLine);mLine=null;}$('measure-readout').textContent='';}
+  $('measure-btn').addEventListener('click',()=>{measuring=!measuring;$('measure-btn').classList.toggle('on',measuring);map.getContainer().style.cursor=measuring?'crosshair':'';if(!measuring)clearMeasure();else $('measure-readout').textContent='Click to add points';});
+  map.on('popupopen',()=>{if(measuring)map.closePopup();});
+  // DOM-level listener: canvas-rendered polygons swallow Leaflet's map 'click'.
+  let downAt=null;
+  map.getContainer().addEventListener('mousedown',e=>{downAt=[e.clientX,e.clientY];});
+  map.getContainer().addEventListener('click',e=>{
+    if(!measuring||e.target.closest('.leaflet-control'))return;
+    if(downAt&&Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>5)return; // was a drag
+    const latlng=map.mouseEventToLatLng(e);
+    mPts.push(latlng);
+    L.circleMarker(latlng,{radius:4,color:'#e56d23',weight:2,fillColor:'#fff',fillOpacity:1,pane:'ideas'}).addTo(mMarks);
+    if(mLine)map.removeLayer(mLine);
+    mLine=L.polyline(mPts,{color:'#e56d23',weight:2.5,dashArray:'4 4',pane:'ideas'}).addTo(map);
+    let d=0;for(let i=1;i<mPts.length;i++)d+=map.distance(mPts[i-1],mPts[i]);
+    $('measure-readout').textContent=mPts.length<2?'Click the next point':`${fmt(d/1000,1)} km (straight segments)`;
+  });
+
+  function resetView(){
+    const on=new Set(['steg23-existing','steg23-planned','steg23-sites',...Object.keys(PLAN_LAYER).map(k=>'plan-'+k)]);
+    Object.keys(LAYER).filter(id=>id!=='footprints').forEach(id=>setLayer(id,on.has(id)));showCard(null);
+    state.social='solid_heat_households';$('social').value=state.social;state.climate='none';$('climate').value='none';
+    paintClimate();map.fitBounds(country.getBounds(),{padding:[12,12]});updateLegend();
+  }
+  $('reset-btn').addEventListener('click',resetView);
+
+  // ---------- start ----------
+  // Building footprints are omitted from this published edition.
+  setLayer('footprints',false);
+  paintBackground();
+  resetView();
+  window.tunisiaAtlas={LAYER,state,map,setLayer,planOnly,showCard,PLAN,paintBackground};
+})();
+</script>
+</body>
+</html>

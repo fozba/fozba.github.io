@@ -37,6 +37,13 @@ projects:
   tags: ["research", "software", "machine-learning"]
   repo: "https://github.com/fozba/spatialbootstrap"
 
+- name: Joule Initiative - Switch Global Competition
+  role: "1st Place, Four-Person Team"
+  timeline: "2026"
+  summary: "Won the 2026 Switch Global Competition with a ten-year energy plan for Tunisia. Chaired the team's advisory council and helped develop a fifteen-part plan combining grid and generation analysis, household energy services, financing, and cross-border energy exchanges. Evaluated 20,000 Monte Carlo scenarios, with a $2.19 billion P80 public budget and a modeled 92,000 additional households moving away from wood heating by 2036."
+  tags: ["competition", "energy-systems", "project-finance"]
+  url: "/portfolio/#slide-2"
+
 - name: Sierra Solutions - SPE Energython
   role: "International Champion (1st Place), Solo Entry"
   timeline: "2026"

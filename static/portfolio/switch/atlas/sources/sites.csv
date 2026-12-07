@@ -1,0 +1,151 @@
+id,name,levels,status,lon,lat,region,name_source
+S000,MIDOUN,150:existing,existing,10.99217,33.77217,main,label
+S001,KSOUR ESSEF,150:existing,existing,10.93622,35.41159,main,label
+S002,TAPARURA,150:existing,existing,10.76905,34.73978,main,label
+S003,SKHIRA,400:projet 225:projet 150:existing,existing + planned level,10.10407,34.32454,main,label
+S004,MAKNASSY,225:existing 150:existing,existing,9.6153,34.61029,main,label
+S006,GAAFOUR,90:existing,existing,9.20119,36.44334,main,label
+S007,BEJA,90:existing,existing,9.21141,36.69424,main,label
+S008,SIDI ELBARRAK,90:existing,existing,9.02338,37.02524,main,label
+S009,ETTAREF,90:existing,existing,9.56737,37.17401,main,label
+S010,HAJEB LAYOUN,225:existing,existing,9.5134,35.38956,main,label
+S011,BOUFICHA,225:existing 150:existing,existing,10.44364,36.30784,main,label
+S012,KONDAR,400:projet 225:projet,planned,10.21793,36.0619,main,label
+S013,TATAOUINE,400:projet 225:existing,existing + planned level,10.48537,32.97524,main,label
+S014,C. KAIROUAN,225:existing,existing,9.97703,35.59277,main,label
+S015,BIR EL HFAI,150:existing,existing,9.17833,34.88213,main,label
+S016,GAFSA,150:existing,existing,9.2471,34.35513,main,label
+S017,OUED ZARGA 2,225:existing 90:existing,existing,9.46786,36.67858,main,label
+S019,ZAAFRANA,225:projet,planned,10.23431,35.65453,main,label
+S020,METBASTA IPP,225:projet,planned,10.15981,35.91894,main,ipp_label
+S021,KEF,225:projet,planned,8.62837,36.10918,main,label
+S022,OUED DARB,150:projet,planned,8.77081,35.44831,main,label
+S023,SDEM SFAX,150:projet,planned,10.70704,34.65476,main,label
+S024,BIR CHAABANE,225:projet,planned,8.43919,35.62314,main,label
+S026,CHOTT MARIEM,225:projet,planned,10.52314,35.96859,main,label
+S033,EL JEM,225:projet 150:existing,existing + planned level,10.65999,35.39006,main,label
+S034,SIDI SALAH,225:projet,planned,10.69008,34.71824,main,label
+S035,THYNA,225:projet 150:existing,existing + planned level,10.64063,34.68805,main,label
+S036,BEN GUERDANE,225:projet,planned,11.05866,33.01786,main,label
+S037,LABBA,225:projet,planned,10.53541,33.30474,main,label
+S038,BORJ BOURGUIBA IPP,225:projet,planned,10.28729,32.57093,main,ipp_label
+S039,BENI MHIRA,225:projet,planned,10.87018,32.68515,main,label
+S040,ZRIBA,225:existing,existing,10.17275,36.41338,main,label
+S042,NOYEL,150:projet,planned,8.87014,33.47468,main,label
+S043,KEBILI 2,150:projet,planned,9.17605,33.78746,main,label
+S044,TBAGA IPP,150:projet,planned,9.3029,33.63463,main,manual review
+S045,TOZEUR IPP,150:projet,planned,7.83713,33.92891,main,ipp_label
+S046,SAGDOUD IPP,150:projet,planned,8.1343,34.25134,main,ipp_label
+S047,SDEM ZARAT,225:projet,planned,10.5077,33.67874,main,label
+S048,MAZZOUNA,225:projet,planned,9.53351,34.40947,main,label
+S049,MAZZOUNA IPP,225:projet,planned,9.49508,34.51377,main,ipp_label
+S050,KHOBNA IPP,225:projet,planned,9.6755,34.47954,main,ipp_label
+S051,BOU SAID,225:projet,planned,9.93039,34.32308,main,label
+S052,HECHA IPP,225:projet,planned,10.0833,34.14693,main,ipp_label
+S053,PARTANNA,225:existing,existing,12.8528,37.6952,sicily,label
+S054,PARTINICO,225:existing,existing,13.0565,38.0056,sicily,label
+S055,FULGATORE,225:existing,existing,12.5884,37.8762,sicily,label
+S056,CIMINNA,225:existing,existing,13.5135,37.8719,sicily,label
+S057,FAVARA,225:existing,existing,13.6439,37.3675,sicily,label
+S058,MLAABI,400:projet,planned,11.01077,36.82884,main,label
+S059,SANHAJA,225:projet 90:projet,planned,10.04697,36.8093,tunis,label
+S060,MGHIRA,90:existing,existing,10.1693,36.72471,tunis,label
+S061,LAC OUEST,90:existing,existing,10.22672,36.83762,tunis,label
+S062,BORJ CEDRIA,90:existing,existing,10.39199,36.70202,tunis,label
+S063,BARTHOU,90:existing,existing,10.18874,36.82583,tunis,label
+S064,EL KRAM,225:existing 90:existing,existing,10.30123,36.84382,tunis,label
+S065,CHOTRANA,225:existing 90:existing,existing,10.28565,36.88196,tunis,label
+S066,RADES III,225:existing,existing,10.32609,36.77479,tunis,label
+S067,FOUCHANA,225:projet,planned,10.12488,36.6861,tunis,label
+S068,BEN AROUS,90:existing,existing,10.24147,36.737,tunis,label
+S069,GOBAA,225:existing,existing,10.05152,36.82284,tunis,label
+S070,MORNAGUIA,400:existing 225:existing,existing,9.92384,36.67969,tunis,label
+S071,EZZAHRA,225:projet,planned,10.35139,36.76053,tunis,label
+S072,J. ABDRAHMANE IPP,225:projet,planned,10.75794,36.73536,capbon,ipp_label
+S073,NABEUL,90:existing,existing,10.7315,36.52767,capbon,label
+S074,KORBA,90:existing,existing,10.82874,36.5808,capbon,label
+S075,NABEUL 2,225:projet 90:projet,planned,10.674,36.50342,capbon,label
+S077,BOU ARGOUB,225:projet,planned,10.58077,36.49216,capbon,label
+S078,GROMBALIA 2,400:projet 225:projet,planned,10.47763,36.60753,capbon,label
+S080,GROMBALIA,225:existing 90:existing,existing,10.49745,36.6499,capbon,label
+S082,SAHLOUL,150:existing,existing,10.62545,35.7441,sahel,label
+S083,MOKNINE,225:existing 150:existing,existing,10.87906,35.58773,sahel,label
+S084,JEMMAL,225:projet,planned,10.80522,35.62648,sahel,label
+S085,TOZEUR,150:existing,existing,8.05386,33.90926,main,label
+S086,BOUCHEMMA,225:existing 150:existing,existing,10.03896,33.91858,main,label
+S087,C.GABES,150:existing,existing,9.99173,33.87508,main,label
+S088,GABES SUD,150:existing,existing,10.06862,33.73654,main,label
+S089,ROBBANA,150:existing,existing,10.89111,33.76759,main,label
+S090,ZARZIS,225:existing 150:existing,existing,11.01079,33.47019,main,label
+S091,KASSERINE NORD,150:existing,existing,8.77037,35.20312,main,label
+S092,TAJEROUINE,225:existing 150:existing 90:existing,existing,8.54835,35.85374,main,label
+S093,METLAOUI,150:existing,existing,8.42503,34.31379,main,label
+S094,DJEBEL ONK,150:existing 90:existing,existing,8.00486,34.71168,main,label
+S095,SOTACIB,150:existing,existing,8.43461,34.89095,main,label
+S096,FERIANA,150:existing,existing,8.54006,34.90681,main,label
+S097,KASSERINE SUD,150:existing,existing,8.80921,35.17577,main,label
+S098,SIDI BOUZID,150:existing,existing,9.54498,35.10932,main,label
+S099,SFAX,150:existing,existing,10.77487,34.84255,main,label
+S100,SIDI MANSOUR,225:existing 150:existing,existing,10.84934,34.92299,main,label
+S107,ENNFIDHA,150:existing,existing,10.50158,36.05706,main,label
+S109,C. ENNFIDHA,150:existing,existing,10.43189,36.21976,main,label
+S111,C. OUM ELKLIL,90:existing,existing,8.67769,35.8096,main,label
+S112,EL AOUINET,225:existing 90:existing,existing,7.89257,35.86801,main,label
+S113,TEBESSA,225:existing 90:existing,existing,8.12016,35.41025,main,label
+S114,NEBEUR,90:existing,existing,8.70354,36.31507,main,label
+S115,BARBARA,90:existing,existing,8.34989,36.58482,main,label
+S116,FERNANA,90:existing,existing,8.92736,36.76101,main,label
+S117,TABARKA,90:existing,existing,8.77353,36.9093,main,label
+S118,EL KALA,90:existing,existing,8.30993,36.69671,main,label
+S119,MATEUR,400:existing 225:existing 90:existing,existing,9.7268,37.02461,main,label
+S120,OUED ZARGA,90:existing,existing,9.44436,36.66408,main,label
+S121,M. BOURGUIBA,90:existing,existing,9.80095,37.14747,main,label
+S122,BIZERTE,90:existing,existing,9.84604,37.26114,main,label
+S123,C.BIZERTE,90:existing,existing,9.82335,37.26923,main,label
+S124,TUNIS ACIER,90:existing,existing,9.85243,37.30108,main,label
+S125,M. JEMIL,225:existing 90:existing,existing,9.96911,37.21106,main,label
+S126,FOULEDH,90:existing,existing,9.91628,37.16801,main,label
+S128,MENZEL TEMIME,90:existing,existing,10.9454,36.84312,main,label
+S129,SIDI-DAOUD,90:existing,existing,10.92808,37.03142,main,label
+S130,ROUIS,225:existing,existing,11.34916,32.00637,main,label
+S131,MEDENINE,225:existing,existing,10.66081,33.35056,main,label
+S132,ABOU KAMMECH,225:existing,existing,11.79563,33.02828,main,label
+S133,BIR M’CHERGA,225:existing,existing,10.05651,36.46321,main,label
+S134,HAJAR,225:existing,existing,7.74017,36.49815,main,label
+S135,SOUK HRAS,225:existing,existing,7.7773,36.27189,main,label
+S136,KHROUB,225:existing,existing,7.75184,36.13464,main,label
+S137,CHEFIA,400:existing 225:existing,existing,8.09943,36.68009,main,label
+S138,AIN BEIDA,225:existing,existing,7.36058,35.80291,main,label
+S139,OUESLATIA,225:existing,existing,9.60521,35.83119,main,label
+S149,JENDOUBA,400:existing 225:existing 90:existing,existing,8.75274,36.46982,main,label
+S150,K. EDDRAOUCH,400:existing,existing,7.80004,36.70907,main,label
+S151,FKIRINA,400:existing 225:existing,existing,7.37754,35.53296,main,label
+S152,MDHILLA,150:existing,existing,8.6984,34.25009,main,label
+S153,METLINE,90:existing,existing,10.06078,37.19444,main,label
+S154,KCHABTA,90:existing,existing,9.91581,37.11914,main,label
+S155,GHANNOUCH,225:existing,existing,10.09185,33.92706,main,label
+S156,GHANNOUCH 2,225:existing,existing,10.12351,33.83215,main,label
+S157,KAIROUAN,225:existing,existing,10.13332,35.74573,main,label
+S158,EL KASBAH,90:existing,existing,10.16072,36.7908,tunis,label
+S159,NAASSEN,225:existing 90:existing,existing,10.22365,36.71387,tunis,label
+S160,T. CENTRE,90:existing,existing,10.19269,36.80209,tunis,label
+S161,RADES II,225:existing 90:existing,existing,10.25384,36.78812,tunis,label
+S162,RADES,225:existing 150:existing,existing,10.28148,36.79693,tunis,label
+S163,T. NORD,90:existing,existing,10.15492,36.85163,tunis,label
+S164,M’NIHLA,225:existing 90:existing,existing,10.12646,36.87951,tunis,label
+S165,C.U. N,90:existing,existing,10.2004,36.84276,tunis,label
+S166,GAMMARTH,90:existing,existing,10.29656,36.88701,tunis,label
+S167,LA GOULETTE,225:existing 90:existing,existing,10.28533,36.81591,tunis,label
+S168,S.N.C.F.T,225:existing,existing,10.3636,36.73208,tunis,label
+S169,T. SUD,90:existing,existing,10.20109,36.76552,tunis,label
+S170,T. OUEST,90:existing,existing,10.16408,36.81264,tunis,label
+S171,ZAHROUNI,90:existing,existing,10.09144,36.77976,tunis,label
+S172,C. J. RSAS,225:existing,existing,10.67777,36.66038,capbon,label
+S173,HAMMAMET,150:existing 90:existing,existing,10.64712,36.41356,capbon,label
+S176,M’SAKEN II,225:existing 150:existing,existing,10.43522,35.76462,sahel,label
+S177,M’SAKEN,150:existing,existing,10.55255,35.71591,sahel,label
+S178,AKOUDA,150:existing,existing,10.56446,35.87862,sahel,label
+S179,SOUSSE,225:existing 150:existing,existing,10.67648,35.78295,sahel,label
+S180,S.N.C.F.T,150:existing,existing,10.55372,35.84713,sahel,label
+S181,MONASTIR,150:existing,existing,10.75408,35.69979,sahel,label
+S_KEBILI,KEBILI,150:existing,existing,9.017,33.674,main,"OSM 'POSTE DE KEBILI' (150 kV); STEG 2023 draws it as a line corner, not a square"

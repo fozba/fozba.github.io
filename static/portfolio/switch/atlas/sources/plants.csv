@@ -1,0 +1,45 @@
+id,name,technology,owner/status,units drawn,lon,lat,region,name_source
+P000,BOUCHEMMA,gas turbine,existing,3,10.03896,33.91858,main,nearest substation
+P001,MIDOUN,gas turbine,existing,1,10.99217,33.77217,main,nearest substation
+P002,SOTACIB,gas turbine,existing,2,8.43461,34.89095,main,nearest substation
+P003,ZARZIS,gas turbine,existing,1,11.01079,33.47019,main,nearest substation
+P004,KASSERINE NORD,gas turbine,existing,2,8.77037,35.20312,main,nearest substation
+P005,ETTAREF,gas turbine,existing,2,9.56737,37.17401,main,nearest substation
+P006,MONASTIR,combined cycle,existing,3,10.88494,35.85068,main,nearest substation
+P008,BIR M’CHERGA,gas turbine,existing,4,10.05651,36.46321,main,nearest substation
+P010,KOUDIET EDDRAOUCH (Algeria; label K. EDDRAOUCH),combined cycle,existing,3,7.80004,36.70907,main,nearest substation
+P011,KORBA,gas turbine,existing,2,10.82874,36.5808,main,nearest substation
+P012,GHANNOUCH,combined cycle,existing,1,10.09185,33.92706,main,nearest substation
+P013,THYNA,gas turbine,existing,3,10.64063,34.68805,main,nearest substation
+P014,SKHIRA combined cycle (2 units drawn),combined cycle,STEG project,2,10.10407,34.32454,main,label
+P015,J. ABDRAHMANE IPP,wind,IPP project,1,10.75794,36.73536,main,label
+P016,TBAGA IPP,wind,IPP project,1,9.3029,33.63463,main,label
+P017,SIDI-DAOUD,wind,existing,1,10.92808,37.03142,main,nearest substation
+P018,KCHABTA,wind,existing,1,9.91581,37.11914,main,nearest substation
+P019,METLINE,wind,existing,1,10.06078,37.19444,main,nearest substation
+P020,STEG wind project beside KEBILI 2 (map label 'TBAGA'),wind,STEG project,1,9.17605,33.78746,main,label
+P021,SIDI-DAOUD,wind,STEG project,1,10.92808,37.03142,main,nearest substation
+P022,TOZEUR,solar PV,existing,1,8.05386,33.90926,main,nearest substation
+P023,METBASTA IPP,solar PV,IPP project,1,10.15981,35.91894,main,label
+P024,MAZZOUNA,solar PV,STEG project,1,9.53351,34.40947,main,nearest substation
+P025,MAZZOUNA IPP,solar PV,IPP project,1,9.49508,34.51377,main,label
+P026,KHOBNA IPP,solar PV,IPP project,1,9.6755,34.47954,main,label
+P027,HECHA IPP,solar PV,IPP project,1,10.0833,34.14693,main,label
+P028,BOU SAID,solar PV,STEG project,1,9.93039,34.32308,main,nearest substation
+P029,KEBILI 2,solar PV,STEG project,1,9.17605,33.78746,main,nearest substation
+P030,OUED DARB,solar PV,STEG project,1,8.77081,35.44831,main,nearest substation
+P031,TOZEUR IPP,solar PV,IPP project,1,7.83713,33.92891,main,label
+P032,SAGDOUD IPP,solar PV,IPP project,1,8.1343,34.25134,main,label
+P033,LABBA,solar PV,STEG project,1,10.53541,33.30474,main,nearest substation
+P034,BORJ BOURGUIBA IPP,solar PV,IPP project,1,10.28729,32.57093,main,label
+P035,BENI MHIRA,solar PV,STEG project,1,10.87018,32.68515,main,nearest substation
+P036,RADES III,combined cycle,existing,2,10.28148,36.79693,tunis,drawn in the same row as this plant's icon
+P037,RADES III,steam (thermique),existing,4,10.28148,36.79693,tunis,nearest substation
+P038,LA GOULETTE,gas turbine,existing,1,10.28533,36.81591,tunis,nearest substation
+P039,MORNAGUIA,gas turbine,existing,2,9.92384,36.67969,tunis,nearest substation
+P042,SOUSSE,combined cycle,existing,1,10.67648,35.78295,sahel,nearest substation
+P043,SOUSSE,combined cycle,existing,1,10.67648,35.78295,sahel,drawn in the same row as this plant's icon
+P044,SOUSSE,combined cycle,existing,1,10.67648,35.78295,sahel,drawn in the same row as this plant's icon
+P045,NEBEUR,hydro,existing,1,8.70354,36.31507,main,nearest substation
+P046,SIDI SALEM,hydro,existing,1,9.44436,36.66408,main,label
+CONV,MLAABI AC/DC converter (ELMED),AC/DC converter station,planned (en projet),1,11.01077,36.82884,main,legend symbol

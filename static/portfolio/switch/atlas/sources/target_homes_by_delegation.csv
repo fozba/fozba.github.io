@@ -1,0 +1,59 @@
+code,delegation,governorate,wave,wood_homes,wood_share,target_homes,buildings,median_km_to_substation,share_buildings_over_25km
+6354,Douz Nord,Kebili,south (from 2027),2975,0.365,3144,15421,23.2,0.042
+5355,Ghomrassen,Tataouine,south (from 2027),1748,0.345,1983,10158,19.5,0.258
+4261,Foussana,Kasserine,not in the first offer,4455,0.351,0,23496,21.1,0.264
+5257,Djerba Midoun,Medenine,south (from 2027),7811,0.349,7811,40317,3.2,0.0
+5256,Houmt Souk,Medenine,south (from 2027),2698,0.104,2698,48064,8.6,0.0
+4158,Hajeb El Ayoun,Kairouan,interior (from 2029),7283,0.703,7487,12470,10.1,0.001
+5251,Médenine Nord,Medenine,south (from 2027),10621,0.614,10621,12655,25.8,0.565
+5259,Sidi Makhlouf,Medenine,south (from 2027),6575,0.888,6575,15495,23.3,0.387
+4360,Mazzouna,Sidi Bouzid,interior (from 2029),5046,0.814,7100,15828,10.3,0.015
+4356,Sidi Ali Ben Aoun,Sidi Bouzid,not in the first offer,4664,0.608,0,22254,14.0,0.091
+4263,Majel Belabbes,Kasserine,not in the first offer,4036,0.607,0,15120,17.2,0.062
+5255,Zarzis,Medenine,south (from 2027),12059,0.536,12059,52963,9.6,0.007
+5352,Tataouine Sud,Tataouine,south (from 2027),7039,0.775,7388,15062,6.7,0.038
+5354,Bir Lahmar,Tataouine,south (from 2027),1657,0.572,1778,5236,23.2,0.156
+4152,Kairouan Sud,Kairouan,not in the first offer,8087,0.305,0,28406,10.0,0.007
+6355,Douz Sud,Kebili,south (from 2027),3582,0.701,3677,8620,27.1,0.821
+5252,Médenine Sud,Medenine,south (from 2027),6984,0.421,6984,47144,15.0,0.029
+5356,Dhiba,Tataouine,south (from 2027),1180,0.798,1246,2834,60.1,1.0
+4161,Bouhajla,Kairouan,not in the first offer,11906,0.607,0,31779,24.9,0.496
+4156,Haffouz,Kairouan,interior (from 2029),8904,0.714,9030,7688,22.1,0.025
+4157,Alaa,Kairouan,interior (from 2029),5830,0.769,6180,21323,21.5,0.142
+4151,Kairouan Nord,Kairouan,not in the first offer,9409,0.324,0,6354,6.0,0.0
+4153,Chebika,Kairouan,not in the first offer,5881,0.605,0,16054,7.0,0.0
+4160,Chrarda,Kairouan,interior (from 2029),5251,0.672,5623,22698,44.8,1.0
+4253,Ezzouhour,Kasserine,not in the first offer,443,0.071,0,18971,3.3,0.0
+4159,Nasrallah,Kairouan,not in the first offer,3327,0.541,0,17256,27.6,0.62
+4254,Hassi El Ferid,Kasserine,interior (from 2029),3781,0.747,3781,11172,23.0,0.25
+4155,Oueslatia,Kairouan,not in the first offer,4636,0.629,0,15042,9.7,0.089
+6352,Kebili Nord,Kebili,south (from 2027),3044,0.311,3224,16399,7.4,0.031
+4154,Sbikha,Kairouan,interior (from 2029),16067,0.79,16668,36648,19.9,0.117
+4258,Ayoun,Kasserine,interior (from 2029),3984,0.793,3984,8725,30.6,0.885
+4262,Feriana,Kasserine,not in the first offer,4135,0.291,0,17329,6.4,0.014
+4260,Hidra,Kasserine,not in the first offer,901,0.371,0,4877,32.7,0.834
+4257,Jedeliane,Kasserine,not in the first offer,1839,0.609,0,6017,34.5,0.708
+4252,Kasserine Sud,Kasserine,not in the first offer,2725,0.399,0,15812,9.7,0.0
+4255,Sbeitla,Kasserine,not in the first offer,12416,0.576,0,35400,28.1,0.636
+4256,Sbiba,Kasserine,not in the first offer,7357,0.639,0,19611,38.4,0.99
+4259,Thala,Kasserine,not in the first offer,2570,0.295,0,17314,24.4,0.464
+6356,Faouar,Kebili,south (from 2027),3409,0.765,3517,9818,47.4,1.0
+6351,Kebili Sud,Kebili,south (from 2027),4604,0.51,4715,10081,13.5,0.01
+6353,Souk El Ahed,Kebili,south (from 2027),3146,0.377,3303,14359,20.0,0.231
+5253,Beni Khedache,Medenine,south (from 2027),5931,0.799,5931,20395,38.3,1.0
+4353,Jelma,Sidi Bouzid,not in the first offer,6700,0.64,0,12080,14.9,0.002
+4358,Meknassi,Sidi Bouzid,not in the first offer,4023,0.626,0,11540,6.3,0.0
+4357,Menzel Bouzaiene,Sidi Bouzid,interior (from 2029),5541,0.714,7902,18200,10.6,0.0
+4362,Ouled Haffouz,Sidi Bouzid,not in the first offer,3420,0.596,0,13931,28.2,0.66
+4361,Regueb,Sidi Bouzid,not in the first offer,6793,0.533,0,43248,30.9,0.772
+5254,Ben Guerdane,Medenine,south (from 2027),9140,0.413,9140,50208,41.2,0.894
+4354,Sabalat Ouled Asker,Sidi Bouzid,not in the first offer,3927,0.641,0,10745,25.3,0.531
+5357,Remada,Tataouine,south (from 2027),1775,0.764,1978,8759,70.7,1.0
+5258,Djerba Ajim,Medenine,south (from 2027),2143,0.302,2143,20253,10.0,0.0
+5351,Tataouine Nord,Tataouine,south (from 2027),11664,0.713,12305,27657,9.1,0.079
+4251,Kasserine Nord,Kasserine,not in the first offer,1490,0.074,0,3359,1.5,0.0
+4355,Bir El Hfay,Sidi Bouzid,not in the first offer,5604,0.49,0,22151,12.0,0.0
+4352,Sidi Bouzid Est,Sidi Bouzid,not in the first offer,7370,0.494,0,45071,10.4,0.0
+4351,Sidi Bouzid Ouest,Sidi Bouzid,not in the first offer,8286,0.42,0,20624,16.1,0.021
+4359,Souk Jedid,Sidi Bouzid,not in the first offer,2880,0.493,0,11933,21.5,0.15
+5353,Samar,Tataouine,south (from 2027),1773,0.875,1986,9216,32.9,0.973

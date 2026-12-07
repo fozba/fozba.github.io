@@ -1,0 +1,307 @@
+id,from,to,kv,status,circuits,length_km_schematic,region
+L257,KONDAR,SKHIRA,400,planned (en projet),double,197.0,main
+L398,SKHIRA,TATAOUINE,400,under study (en étude),double,173.8,main
+L255+L342,KONDAR,GROMBALIA 2,400,planned (en projet),double,77.5,capbon
+L296+L343,MLAABI,GROMBALIA 2,400,planned (en projet),double,66.7,capbon
+L295+L341,MORNAGUIA,GROMBALIA 2,400,planned (en projet),double,74.3,capbon
+L009,junction,SIDI SALAH,225,planned (en projet),double,2.2,main
+L064,junction,ZAAFRANA,225,planned (en projet),double,16.6,main
+L065,METBASTA IPP,junction,225,planned (en projet),double,10.9,main
+L066,TAJEROUINE,BIR CHAABANE,225,planned (en projet),single,27.5,main
+L069,junction,KONDAR,225,planned (en projet),double,25.6,main
+L070,junction,EL JEM,225,planned (en projet),double,15.5,main
+L076,junction,BEN GUERDANE,225,planned (en projet),double,13.6,main
+L077,TATAOUINE,BORJ BOURGUIBA IPP,225,planned (en projet),single,48.6,main
+L078,LABBA,junction,225,planned (en projet),double,13.8,main
+L079,BENI MHIRA,junction,225,planned (en projet),double,12.2,main
+L081,SDEM ZARAT,junction,225,planned (en projet),double,10.3,main
+L082,junction,MAZZOUNA,225,planned (en projet),double,9.7,main
+L083,junction,MAZZOUNA IPP,225,planned (en projet),double,8.3,main
+L084,KHOBNA IPP,MAKNASSY,225,planned (en projet),single,15.5,main
+L085,HECHA IPP,SKHIRA,225,planned (en projet),single,19.8,main
+L086,junction,BOU SAID,225,planned (en projet),double,11.0,main
+L091,FULGATORE,PARTINICO,225,planned (en projet),single,43.5,sicily
+L125,SANHAJA,junction,225,planned (en projet),double,2.3,tunis
+L128,BOU ARGOUB,junction,225,planned (en projet),single,4.3,capbon
+L129,junction,GROMBALIA 2,225,planned (en projet),double,5.1,capbon
+L130,junction,GROMBALIA 2,225,planned (en projet),double,7.0,capbon
+L156,JEMMAL,junction,225,planned (en projet),double,6.7,sahel
+L159,SKHIRA,SKHIRA,225,planned (en projet),double,2.0,main
+L218,SKHIRA,THYNA,225,planned (en projet),double,75.6,main
+L233,KEF,junction,225,planned (en projet),double,16.6,main
+L234,junction,KEF,225,planned (en projet),double,20.8,main
+L328,junction,FOUCHANA,225,planned (en projet),double,1.6,tunis
+L329,J. ABDRAHMANE IPP,NABEUL 2,225,planned (en projet),single,30.2,capbon
+L335,junction,NABEUL 2,225,planned (en projet),double,8.1,capbon
+L336,BOU ARGOUB,junction,225,planned (en projet),double,18.4,capbon
+L397,SKHIRA,junction,225,planned (en projet),double,15.9,main
+L337+L396,junction,EZZAHRA,225,planned (en projet),single,15.1,capbon
+L334+L377,junction,BOUFICHA,225,planned (en projet),single,23.6,capbon
+L071,OUED DARB,junction,150,planned (en projet),double,11.6,main
+L072,SFAX,SIDI MANSOUR,150,planned (en projet),single,15.6,main
+L195,ROBBANA,BOUCHEMMA,150,planned (en projet),single,102.4,main
+L217,SDEM SFAX,THYNA,150,planned (en projet),single,17.8,main
+L278,KEBILI 2,junction,150,planned (en projet),double,17.2,main
+L279,TBAGA IPP,junction,150,planned (en projet),double,18.2,main
+L280,TOZEUR,TOZEUR IPP,150,planned (en projet),single,20.5,main
+L281,junction,SAGDOUD IPP,150,planned (en projet),double,23.9,main
+L287,NOYEL,KEBILI,150,planned (en projet),double,55.7,main
+L374,THYNA,SFAX,150,planned (en projet),single,26.2,main
+L047,JENDOUBA,FERNANA,90,planned (en projet),single,35.9,main
+L111,junction,SANHAJA,90,planned (en projet),double,2.3,tunis
+L139,NABEUL,NABEUL 2,90,planned (en projet),double,5.8,capbon
+L269,OUED ZARGA 2,BEJA,90,planned (en projet),single,34.6,main
+L307,junction,BARTHOU,90,planned (en projet),single,6.9,tunis
+L317,CHOTRANA,C.U. N,90,planned (en projet),single,9.2,tunis
+L318,CHOTRANA,LAC OUEST,90,planned (en projet),single,9.4,tunis
+L294,PARTANNA,MLAABI,hvdc,planned (en projet),single,189.9,main
+L055,CHEFIA,JENDOUBA,400,in service,single,62.9,main
+L056,K. EDDRAOUCH,CHEFIA,400,in service,single,26.9,main
+L057,K. EDDRAOUCH,CHEFIA,400,in service,single,26.9,main
+L254,MATEUR,JENDOUBA,400,in service,single,111.9,main
+L385,CHEFIA,FKIRINA,400,in service,single,232.0,main
+L256+L326,MATEUR,MORNAGUIA,400,in service,single,54.6,tunis
+L000,TATAOUINE,junction,225,in service,single,55.4,main
+L001,junction,ROUIS,225,in service,single,79.4,main
+L002,ABOU KAMMECH,junction,225,in service,double,65.4,main
+L003,junction,MEDENINE,225,in service,double,47.8,main
+L004,TATAOUINE,junction,225,in service,single,25.4,main
+L005,junction,MEDENINE,225,in service,single,19.4,main
+L006,MEDENINE,ZARZIS,225,in service,double,35.1,main
+L007,SIDI MANSOUR,junction,225,in service,double,24.8,main
+L008,junction,SKHIRA,225,in service,double,71.5,main
+L039,EL AOUINET,TAJEROUINE,225,in service,single,59.1,main
+L040,FKIRINA,AIN BEIDA,225,in service,single,30.1,main
+L041,FKIRINA,AIN BEIDA,225,in service,single,30.1,main
+L062,JENDOUBA,junction,225,in service,single,25.7,main
+L063,KAIROUAN,C. KAIROUAN,225,in service,single,22.1,main
+L080,GHANNOUCH 2,junction,225,in service,double,1.7,main
+L088,PARTANNA,FAVARA,225,in service,double,78.7,sicily
+L089,PARTANNA,PARTINICO,225,in service,double,38.9,sicily
+L090,FULGATORE,PARTANNA,225,in service,single,30.7,sicily
+L092,PARTINICO,junction,225,in service,double,16.0,sicily
+L096,PARTINICO,CIMINNA,225,in service,double,42.7,sicily
+L097,FAVARA,junction,225,in service,double,14.8,sicily
+L102,LA GOULETTE,RADES II,225,in service,single,4.2,tunis
+L103,RADES III,RADES II,225,in service,single,6.6,tunis
+L104,LA GOULETTE,RADES II,225,in service,single,4.2,tunis
+L105,LA GOULETTE,RADES,225,in service,single,2.1,tunis
+L124,EL KRAM,RADES,225,in service,single,5.5,tunis
+L127,junction,GROMBALIA,225,in service,single,2.1,capbon
+L150,SOUSSE,junction,225,in service,single,17.1,sahel
+L151,junction,junction,225,in service,single,3.7,sahel
+L155,junction,MOKNINE,225,in service,double,11.5,sahel
+L157,BOUCHEMMA,junction,225,in service,single,13.3,main
+L158,junction,TATAOUINE,225,in service,single,100.5,main
+L160,BOUCHEMMA,GHANNOUCH,225,in service,double,5.1,main
+L161,OUESLATIA,junction,225,in service,single,53.7,main
+L163,junction,BOUCHEMMA,225,in service,double,37.3,main
+L164,KAIROUAN,OUESLATIA,225,in service,single,53.7,main
+L165,OUESLATIA,BIR M’CHERGA,225,in service,single,90.6,main
+L166,MAKNASSY,junction,225,in service,single,19.6,main
+L167,junction,junction,225,in service,single,10.6,main
+L168,junction,BOUCHEMMA,225,in service,single,66.5,main
+L173,junction,SIDI MANSOUR,225,in service,single,41.9,main
+L174,KAIROUAN,junction,225,in service,single,17.5,main
+L180,BOUFICHA,junction,225,in service,single,9.8,main
+L232,CHEFIA,HAJAR,225,in service,single,74.3,main
+L235,HAJAR,SOUK HRAS,225,in service,single,46.7,main
+L236,SOUK HRAS,KHROUB,225,in service,single,26.2,main
+L237,KHROUB,EL AOUINET,225,in service,single,55.8,main
+L238,EL AOUINET,EL AOUINET,225,in service,single,106.2,main
+L258,junction,TAJEROUINE,225,in service,single,46.2,main
+L259,OUESLATIA,TAJEROUINE,225,in service,single,95.5,main
+L260,AIN BEIDA,EL AOUINET,225,in service,single,49.8,main
+L261,FKIRINA,AIN BEIDA,225,in service,single,33.3,main
+L262,TEBESSA,AIN BEIDA,225,in service,single,81.4,main
+L265,OUED ZARGA 2,junction,225,in service,single,18.0,main
+L266,junction,MATEUR,225,in service,single,31.2,main
+L271,junction,BOUFICHA,225,in service,single,17.8,main
+L282,MEDENINE,junction,225,in service,double,38.0,main
+L283,junction,BOUCHEMMA,225,in service,double,47.9,main
+L297,CIMINNA,junction,225,in service,double,41.4,sicily
+L298,RADES,NAASSEN,225,in service,single,12.0,tunis
+L299,CHOTRANA,M’NIHLA,225,in service,single,15.0,tunis
+L300,RADES III,EL KRAM,225,in service,single,17.9,tunis
+L301,NAASSEN,RADES II,225,in service,single,10.6,tunis
+L302,M’NIHLA,LA GOULETTE,225,in service,single,24.1,tunis
+L322,NAASSEN,junction,225,in service,single,9.7,tunis
+L323,junction,MORNAGUIA,225,in service,single,17.3,tunis
+L324,MORNAGUIA,M’NIHLA,225,in service,single,31.9,tunis
+L325,MORNAGUIA,junction,225,in service,single,17.2,tunis
+L330,C. J. RSAS,junction,225,in service,single,7.2,capbon
+L331,junction,GROMBALIA,225,in service,single,8.9,capbon
+L338,junction,GROMBALIA,225,in service,single,6.4,capbon
+L351,junction,junction,225,in service,single,13.8,sahel
+L352,SOUSSE,junction,225,in service,double,6.9,sahel
+L353,M’SAKEN II,junction,225,in service,double,4.7,sahel
+L355,SOUSSE,M’SAKEN II,225,in service,single,22.7,sahel
+L356,SOUSSE,M’SAKEN II,225,in service,single,21.9,sahel
+L358,SOUSSE,junction,225,in service,single,37.8,sahel
+L369,OUESLATIA,HAJEB LAYOUN,225,in service,single,58.8,main
+L370,HAJEB LAYOUN,MAKNASSY,225,in service,single,93.8,main
+L378,BIR M’CHERGA,ZRIBA,225,in service,single,17.8,main
+L379,ZRIBA,junction,225,in service,single,29.3,main
+L384,BOUFICHA,junction,225,in service,single,36.9,main
+L387,LA GOULETTE,RADES,225,in service,single,3.9,tunis
+L388,RADES III,EL KRAM,225,in service,single,16.7,tunis
+L391,GOBAA,M’NIHLA,225,in service,single,12.5,tunis
+L392,GOBAA,junction,225,in service,single,4.4,tunis
+L393,CHOTRANA,EL KRAM,225,in service,single,7.8,tunis
+L394,EL KRAM,CHOTRANA,225,in service,single,7.1,tunis
+L395,EZZAHRA,RADES,225,in service,single,7.8,tunis
+L402,M’NIHLA,LA GOULETTE,225,in service,single,25.7,tunis
+L403,RADES II,S.N.C.F.T,225,in service,single,11.7,tunis
+L099+L170,NAASSEN,BIR M’CHERGA,225,in service,single,55.0,tunis
+L162+L404,junction,M’SAKEN II,225,in service,single,28.7,sahel
+L359+L382,junction,junction,225,in service,single,33.7,sahel
+L098+L186,MORNAGUIA,junction,225,in service,double,33.7,tunis
+L010+L101,M. JEMIL,M’NIHLA,225,in service,single,46.4,tunis
+L175+L357,junction,M’SAKEN II,225,in service,single,37.8,sahel
+L146+L172,M’SAKEN II,junction,225,in service,single,63.6,sahel
+L126+L386,junction,S.N.C.F.T,225,in service,single,22.6,capbon
+L270+L360,junction,junction,225,in service,single,51.2,sahel
+L327+L100+L185,MORNAGUIA,NAASSEN,225,in service,double,53.5,tunis
+L153+L171,junction,SIDI MANSOUR,225,in service,single,87.4,sahel
+L176+L354,junction,M’SAKEN II,225,in service,single,28.7,sahel
+L020,MIDOUN,ZARZIS,150,in service,single,33.6,main
+L021,ROBBANA,MIDOUN,150,in service,double,9.4,main
+L022,MIDOUN,junction,150,in service,single,7.6,main
+L023,FERIANA,SOTACIB,150,in service,single,9.8,main
+L027,junction,KSOUR ESSEF,150,in service,double,12.9,main
+L028,EL JEM,SIDI MANSOUR,150,to be retired (à déclasser),single,54.7,main
+L029,TAPARURA,SIDI MANSOUR,150,in service,single,21.7,main
+L030,SFAX,SIDI MANSOUR,150,to be retired (à déclasser),single,11.2,main
+L035,junction,ENNFIDHA,150,in service,single,7.7,main
+L036,junction,junction,150,in service,single,12.8,main
+L037,junction,junction,150,in service,single,2.1,main
+L038,BOUFICHA,junction,150,in service,double,10.1,main
+L073,SFAX,THYNA,150,to be retired (à déclasser),single,21.1,main
+L138,HAMMAMET,junction,150,in service,double,26.7,capbon
+L140,junction,SAHLOUL,150,in service,single,12.0,sahel
+L141,junction,AKOUDA,150,in service,double,4.5,sahel
+L142,junction,SAHLOUL,150,in service,single,9.2,sahel
+L143,SOUSSE,junction,150,in service,double,13.7,sahel
+L144,junction,junction,150,in service,double,2.9,sahel
+L145,junction,M’SAKEN II,150,in service,double,5.3,sahel
+L147,M’SAKEN II,junction,150,in service,single,15.6,sahel
+L148,M’SAKEN,M’SAKEN II,150,in service,double,11.9,sahel
+L152,S.N.C.F.T,SOUSSE,150,in service,single,13.2,sahel
+L191,BOUCHEMMA,MDHILLA,150,in service,single,130.3,main
+L192,BOUCHEMMA,GABES SUD,150,in service,double,20.5,main
+L193,BOUCHEMMA,C.GABES,150,in service,single,7.9,main
+L194,ZARZIS,ROBBANA,150,in service,single,35.6,main
+L196,ROBBANA,BOUCHEMMA,150,to be retired (à déclasser),single,109.7,main
+L197,THYNA,MAKNASSY,150,in service,single,96.6,main
+L198,SKHIRA,MAKNASSY,150,to be retired (à déclasser),single,72.7,main
+L199,BOUCHEMMA,SKHIRA,150,to be retired (à déclasser),single,45.9,main
+L200,TAJEROUINE,junction,150,in service,single,46.2,main
+L201,junction,KASSERINE NORD,150,in service,single,34.8,main
+L202,KASSERINE SUD,FERIANA,150,in service,single,48.0,main
+L203,METLAOUI,MDHILLA,150,in service,single,28.5,main
+L204,FERIANA,MDHILLA,150,in service,single,98.8,main
+L205,FERIANA,METLAOUI,150,in service,single,69.0,main
+L206,DJEBEL ONK,METLAOUI,150,in service,single,64.2,main
+L207,DJEBEL ONK,METLAOUI,150,in service,single,64.2,main
+L208,KASSERINE NORD,KASSERINE SUD,150,in service,single,17.9,main
+L209,SIDI BOUZID,MAKNASSY,150,in service,single,58.8,main
+L210,junction,EL JEM,150,in service,single,13.9,main
+L216,TAPARURA,THYNA,150,in service,single,17.0,main
+L221,junction,C. ENNFIDHA,150,in service,double,7.0,main
+L224,junction,junction,150,in service,single,11.0,main
+L250,SIDI MANSOUR,SFAX,150,in service,single,30.6,main
+L251,MDHILLA,TOZEUR,150,in service,single,72.5,main
+L252,METLAOUI,junction,150,in service,single,9.6,main
+L253,junction,TOZEUR,150,in service,single,50.9,main
+L263,BIR EL HFAI,FERIANA,150,in service,single,58.4,main
+L264,SIDI BOUZID,BIR EL HFAI,150,in service,single,42.4,main
+L284,junction,KEBILI,150,in service,single,17.4,main
+L285,KEBILI,junction,150,in service,single,16.0,main
+L286,junction,BOUCHEMMA,150,in service,single,82.1,main
+L361,M’SAKEN II,M’SAKEN,150,in service,single,12.2,sahel
+L362,MONASTIR,SOUSSE,150,in service,single,12.7,sahel
+L363,AKOUDA,SOUSSE,150,in service,single,15.5,sahel
+L364,MONASTIR,MOKNINE,150,in service,single,21.6,sahel
+L372,MDHILLA,junction,150,in service,single,71.9,main
+L373,NAASSEN,junction,150,in service,single,33.1,main
+L375,ENNFIDHA,junction,150,in service,single,24.7,main
+L380,MAKNASSY,GAFSA,150,in service,single,57.3,main
+L381,MDHILLA,GAFSA,150,in service,single,66.4,main
+L034+L345,junction,junction,150,in service,double,19.2,capbon
+L303+L344,RADES,junction,150,in service,single,45.4,tunis
+L149+L223,junction,junction,150,in service,double,21.8,sahel
+L211+L365,EL JEM,M’SAKEN,150,to be retired (à déclasser),single,38.5,sahel
+L154+L212,MOKNINE,junction,150,in service,single,29.1,sahel
+L042,DJEBEL ONK,TEBESSA,90,in service,single,78.4,main
+L043,TAJEROUINE,C. OUM ELKLIL,90,in service,single,12.7,main
+L044,EL AOUINET,TAJEROUINE,90,in service,single,59.1,main
+L045,NEBEUR,junction,90,in service,single,9.3,main
+L046,JENDOUBA,GAAFOUR,90,in service,single,40.2,main
+L048,JENDOUBA,FERNANA,90,to be retired (à déclasser),single,35.9,main
+L049,OUED ZARGA,junction,90,in service,single,7.1,main
+L050,KCHABTA,MATEUR,90,in service,single,19.8,main
+L051,M. BOURGUIBA,KCHABTA,90,in service,double,0.0,main
+L054,MENZEL TEMIME,SIDI-DAOUD,90,in service,single,21.0,main
+L087,BEJA,FERNANA,90,to be retired (à déclasser),single,26.4,main
+L106,M’NIHLA,junction,90,in service,double,8.7,tunis
+L107,EL KASBAH,T. OUEST,90,in service,single,2.4,tunis
+L108,ZAHROUNI,EL KASBAH,90,in service,single,6.3,tunis
+L109,ZAHROUNI,MORNAGUIA,90,in service,double,18.6,tunis
+L110,ZAHROUNI,MORNAGUIA,90,in service,double,18.6,tunis
+L112,T. SUD,junction,90,in service,single,3.8,tunis
+L113,junction,junction,90,in service,single,0.3,tunis
+L114,junction,NAASSEN,90,in service,single,2.1,tunis
+L115,T. SUD,NAASSEN,90,in service,single,6.1,tunis
+L116,RADES II,T. SUD,90,in service,single,5.3,tunis
+L117,RADES II,T. SUD,90,in service,single,5.3,tunis
+L118,BEN AROUS,junction,90,in service,single,1.5,tunis
+L119,BEN AROUS,junction,90,in service,single,1.4,tunis
+L120,T. CENTRE,T. SUD,90,in service,single,4.1,tunis
+L121,M’NIHLA,T. NORD,90,in service,double,4.0,tunis
+L122,GAMMARTH,EL KRAM,90,in service,single,4.8,tunis
+L123,BARTHOU,T. CENTRE,90,in service,double,2.7,tunis
+L131,KORBA,junction,90,in service,single,21.1,capbon
+L225,M. BOURGUIBA,FOULEDH,90,in service,single,10.9,main
+L226,JENDOUBA,BARBARA,90,in service,single,41.9,main
+L227,NEBEUR,TAJEROUINE,90,to be retired (à déclasser),single,59.6,main
+L228,NEBEUR,JENDOUBA,90,in service,single,33.1,main
+L229,SIDI ELBARRAK,ETTAREF,90,in service,single,58.0,main
+L230,SIDI ELBARRAK,SIDI ELBARRAK,90,in service,single,53.9,main
+L231,OUED ZARGA 2,OUED ZARGA 2,90,in service,double,8.5,main
+L239,EL AOUINET,EL AOUINET,90,in service,single,108.5,main
+L240,TABARKA,FERNANA,90,in service,single,22.5,main
+L241,EL KALA,FERNANA,90,in service,single,56.9,main
+L242,MATEUR,ETTAREF,90,in service,single,23.1,main
+L243,M. JEMIL,BIZERTE,90,in service,single,21.4,main
+L244,BIZERTE,M. BOURGUIBA,90,in service,single,33.3,main
+L245,M. BOURGUIBA,MATEUR,90,in service,double,17.1,main
+L246,BIZERTE,C.BIZERTE,90,in service,single,3.7,main
+L247,BIZERTE,TUNIS ACIER,90,in service,single,4.8,main
+L267,OUED ZARGA 2,GAAFOUR,90,in service,single,36.8,main
+L268,BEJA,JENDOUBA,90,in service,single,48.1,main
+L277,M. JEMIL,METLINE,90,in service,single,9.7,main
+L304,C.U. N,LAC OUEST,90,in service,single,2.4,tunis
+L305,C.U. N,BARTHOU,90,to be retired (à déclasser),single,2.1,tunis
+L306,LA GOULETTE,T. CENTRE,90,in service,single,8.4,tunis
+L308,LA GOULETTE,junction,90,in service,single,2.7,tunis
+L309,junction,LAC OUEST,90,to be retired (à déclasser),single,3.4,tunis
+L310,NAASSEN,MGHIRA,90,in service,single,5.0,tunis
+L311,T. SUD,junction,90,in service,single,3.9,tunis
+L312,junction,NAASSEN,90,in service,single,2.2,tunis
+L313,NAASSEN,BORJ CEDRIA,90,in service,single,15.1,tunis
+L314,M’NIHLA,T. OUEST,90,in service,single,9.3,tunis
+L315,T. OUEST,T. NORD,90,in service,single,5.8,tunis
+L316,GAMMARTH,EL KRAM,90,in service,single,4.8,tunis
+L319,EL KRAM,LA GOULETTE,90,in service,single,3.6,tunis
+L320,LA GOULETTE,RADES II,90,in service,single,4.5,tunis
+L321,LA GOULETTE,RADES II,90,in service,single,4.3,tunis
+L339,GROMBALIA,junction,90,in service,double,17.3,capbon
+L346,NABEUL,KORBA,90,in service,single,13.0,capbon
+L348,NABEUL,HAMMAMET,90,in service,single,18.8,capbon
+L349,GROMBALIA,BORJ CEDRIA,90,in service,single,11.1,capbon
+L376,KCHABTA,M. JEMIL,90,in service,single,16.4,main
+L389,junction,ZAHROUNI,90,in service,double,6.0,tunis
+L390,MGHIRA,T. SUD,90,in service,single,6.5,tunis
+L350+L368,NAASSEN,BORJ CEDRIA,90,in service,single,16.2,capbon
+L249+L340,MENZEL TEMIME,junction,90,in service,single,44.7,capbon
+L053+L347,MENZEL TEMIME,KORBA,90,in service,single,34.6,capbon

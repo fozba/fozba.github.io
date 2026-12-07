@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Joule Initiative’s winning Tunisia energy plan: the research atlas, fifteen investment decisions, and 20,000-run uncertainty analysis.">
+  <title>Joule Initiative · Explore the winning plan</title>
+  <link rel="stylesheet" href="study.css?v=20261207">
+  <script src="study.js?v=20261207" defer></script>
+</head>
+<body>
+  <main class="study">
+    <header class="study-header">
+      <div><p class="eyebrow">Joule Initiative · Tunisia · 2026</p><h1>From evidence to decisions.</h1><p class="intro">Explore the work behind our first-place Switch Global Competition plan.</p></div>
+      <a class="expand" href="./" target="_blank" rel="noopener">Open full page ↗</a>
+    </header>
+    <div class="tabs" role="tablist" aria-label="Explore the project">
+      <button id="tab-evidence" role="tab" aria-selected="true" aria-controls="panel-map" data-tab="evidence"><span>01</span> Explore Tunisia</button>
+      <button id="tab-plan" role="tab" aria-selected="false" aria-controls="panel-map" tabindex="-1" data-tab="plan"><span>02</span> Follow the decisions</button>
+      <button id="tab-risk" role="tab" aria-selected="false" aria-controls="panel-risk" tabindex="-1" data-tab="risk"><span>03</span> Test the budget</button>
+    </div>
+
+    <section id="panel-map" class="map-layout" role="tabpanel" aria-labelledby="tab-evidence">
+      <aside class="story">
+        <div id="evidence-story">
+          <p class="eyebrow">Start with the problem</p>
+          <h2>Connected doesn’t mean well served.</h2>
+          <p>Tunisia’s grid reaches almost every home. The harder questions are what that connection delivers, where energy is wasted, and which investments change daily life.</p>
+          <div class="lenses" role="group" aria-label="Map story">
+            <button data-lens="homes" aria-pressed="true">Household needs</button>
+            <button data-lens="grid" aria-pressed="false">The grid bottleneck</button>
+            <button data-lens="resources" aria-pressed="false">Resource to project</button>
+            <button data-lens="partners" aria-pressed="false">Energy exchanges</button>
+          </div>
+          <label class="field" id="indicator-field">Compare census indicators
+            <select id="indicator"><option value="solid_heat_total">Wood / charcoal heating</option><option value="steg_connection_total">Grid connection</option><option value="ac_ownership_total">Air-conditioner ownership</option></select>
+          </label>
+          <div class="story-detail" aria-live="polite"><h3 id="lens-title">Where a wire is only the beginning</h3><p id="lens-text">Click a governorate to compare heating, cooling, and grid connection in the 2024 census. Switch indicators to see why connection rates alone miss household energy needs.</p></div>
+          <p id="lens-note" class="note">Reported census values are aggregated by governorate; they do not locate individual households.</p>
+        </div>
+        <div id="decision-story" hidden>
+          <p class="eyebrow" id="decision-pillar">Build clean power</p>
+          <label class="field">Choose an investment<select id="decision-select" aria-label="Investment decision"></select></label>
+          <div class="decision-nav"><button id="decision-prev" aria-label="Previous investment">← Previous</button><span id="decision-count">4 / 15</span><button id="decision-next" aria-label="Next investment">Next →</button></div>
+          <h2 id="decision-title">Build the outlet when the wind farm is awarded.</h2>
+          <div id="decision-body" aria-live="polite"></div>
+          <details class="sources"><summary>Evidence and assumptions</summary><div id="decision-evidence"></div></details>
+        </div>
+      </aside>
+      <div class="map-column">
+        <div class="map-topline"><span id="map-label">INS 2024 · Household heating</span><a href="atlas/tunisia-layered-map.html" target="_blank" rel="noopener">Explore all layers ↗</a></div>
+        <div class="map-wrap">
+          <p id="map-status" role="status">Loading the team’s research atlas…</p>
+          <iframe id="atlas" src="atlas/tunisia-layered-map.html?embed" title="Interactive Tunisia research atlas: census indicators, energy infrastructure, and proposed investments"></iframe>
+        </div>
+        <p class="map-caption" id="map-caption">Pan, zoom, and select regions or infrastructure for the underlying evidence. The full atlas also includes climate, oil and gas, roads, and land-use context.</p>
+      </div>
+    </section>
+
+    <section id="panel-risk" role="tabpanel" aria-labelledby="tab-risk" hidden>
+      <div class="risk-intro"><div><p class="eyebrow">20,000 simulations · locked finals model</p><h2>A budget with uncertainty built in.</h2></div><p>Costs, delays, implementation barriers, and household uptake vary together. Explore the saved simulation results used in the final defense.</p></div>
+      <div class="risk-charts">
+        <section class="chart-card">
+          <h3>How often does the plan fit?</h3>
+          <p class="chart-subtitle">Total public cost to 2036 · nominal US$ billions, including maintenance</p>
+          <div id="budget-chart" class="chart"></div>
+          <div class="chart-key"><span><i class="key-teal"></i>Within ceiling</span><span><i class="key-coral"></i>Above ceiling</span></div>
+          <p class="chart-readout"><strong>95.1%</strong> of runs under $2.303 bn · <strong>$2.191 bn</strong> at P80</p>
+          <p class="note">P80 is the cost that 80% of modeled outcomes do not exceed. The histogram’s edge bins include clipped tails; the $2.300–2.325 bn bin straddles the ceiling.</p>
+        </section>
+        <section class="chart-card">
+          <h3>When do gas savings repay the plan?</h3>
+          <p class="chart-subtitle">Cumulative nominal US$ billions · savings net of private-wind payments</p>
+          <div id="payback-chart" class="chart"></div>
+          <div class="chart-key"><span><i class="key-ink"></i>Median spending</span><span><i class="key-teal"></i>Median savings</span><span><i class="key-band"></i>Savings P10–P90</span></div>
+          <label class="year-control">Inspect year <output id="year-label" for="year">2041</output><input id="year" type="range" min="2027" max="2050" value="2041" step="1"></label>
+          <p id="year-readout" class="chart-readout" aria-live="polite"></p>
+          <p class="note">Median run-level payback: 2041 undiscounted, 2049 at a 6% discount rate. A crossing of median curves is not a guarantee for any individual run.</p>
+        </section>
+      </div>
+      <section class="cuts">
+        <div><p class="eyebrow">A pre-agreed order of cuts</p><h3>If the budget tightens, what gives?</h3><p>Compare the final plan with three progressively smaller packages actually tested in the model. Each cut is modeled as never funded, so its saving is an upper bound.</p></div>
+        <label class="field">Tested package<select id="cut"><option value="0">Full plan</option><option value="1">1 · Remove the rooftop top-up</option><option value="2">2 · Also narrow the interior homes programme</option><option value="3">3 · Also halve Mezzouna solar</option></select></label>
+        <div id="cut-results" class="metrics" aria-live="polite"></div>
+        <p id="cut-note" class="note"></p>
+      </section>
+    </section>
+    <p id="data-status" role="status" class="note"></p>
+    <footer class="study-footer">
+      <div class="artifact-links"><a href="presentation/deck.html" target="_blank" rel="noopener">Play the animated finals deck ↗</a><a href="presentation/deck.html?qa=index" target="_blank" rel="noopener">Explore the finals Q&amp;A ↗</a><a href="/portfolio/assets/switch_final_presentation.pdf" target="_blank" rel="noopener">Presentation PDF ↗</a></div>
+      <details class="sources"><summary>How this showcase relates to the research</summary><p>The atlas and animated presentation are the team’s original artifacts. This guided view connects them to the final investment decisions and saved model outputs. It does not rerun the Python simulation. Base investment costs are constant 2026 dollars; the modeled public budget includes inflation, maintenance, and the household interest subsidy. Private co-financing sits outside the competition ceiling.</p><p>Map geometry retains its source dates: INS 2024 census, digitised STEG 2023 network, Global Solar and Wind Atlas, ETAP, and other layers documented in the atlas. Proposed routes are schematic and plant locations indicative. Map outputs have been reconciled to the Round 4 model revised through December 3, 2026. Building-footprint tiles are omitted from this web edition.</p><p>Team 199, Joule Initiative: Fehmi Özbayrak, Yevgeny Samarkin, Jackson Richardson, and Yiya Huang · The University of Texas at Austin.</p></details>
+    </footer>
+  </main>
+</body>
+</html>

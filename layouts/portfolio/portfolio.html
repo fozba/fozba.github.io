@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="/portfolio/portfolio.css?v=20260901.5">
   <link rel="stylesheet" href="/portfolio/css/sierra-model.css?v=20260901.5">
   <script type="module" src="/portfolio/app.js?v=20261012.1"></script>
+  <script type="module" src="/portfolio/js/switch-embed.js?v=20261207"></script>
 </head>
 <body>
   <a class="skip-link" href="#slide-1">Skip to projects</a>
@@ -134,6 +135,32 @@
           <h2 class="act-title" id="act-2-title" tabindex="-1">Energy Systems in Practice</h2>
           <p class="act-description typewriter-line" aria-label="I engineer end-to-end pipelines that turn open-ended energy questions into technical and commercial decisions."><span data-slide-typewriter data-text="I engineer end-to-end pipelines that turn open-ended energy questions into technical and commercial decisions.">I engineer end-to-end pipelines that turn <span class="act-problem">open-ended energy questions</span> into <span class="act-outcome">technical and commercial decisions</span>.</span><span class="typing-cursor act-cursor" data-typewriter-cursor aria-hidden="true" hidden>|</span></p>
         </header>
+
+        <!-- Switch: win confirmed by Fehmi, 7 Dec 2026. Technical figures from
+             switch_competition/research/round2_evidence/model/round4_final/round4_final_numbers.md
+             (locked 27 Nov; revised through 3 Dec). Original atlas, deck and Q&A imported by scripts/portfolio/import_switch.mjs. -->
+        <article class="project-card" id="project-switch">
+          <header class="project-header">
+            <div>
+              <h3>Joule Initiative: A Ten-Year Energy Plan for Tunisia</h3>
+              <p>First place, <a class="link" href="https://switchedu.org/page/competitions" target="_blank" rel="noopener">Switch Global Competition 2026</a> — our four-person UT Austin team’s plan to improve energy reliability, affordability, and household services.</p>
+            </div>
+          </header>
+          <ul class="tag-list" aria-label="Methods and tools">
+            <li>Python</li><li>GIS</li><li>Monte Carlo</li><li>Energy planning</li><li>Techno-economics</li>
+          </ul>
+          <section class="visual-frame" aria-label="Explore the winning Tunisia energy plan">
+            <iframe data-switch-study data-src="/portfolio/switch/?embed" title="Joule Initiative: interactive research atlas, investment decisions, and final model results" style="display:block;width:100%;height:920px;border:0" loading="lazy"></iframe>
+            <noscript><p style="padding:1.5rem">Explore the <a href="/portfolio/switch/">interactive study</a>, <a href="/portfolio/switch/atlas/tunisia-layered-map.html">research atlas</a>, or <a href="/portfolio/assets/switch_final_presentation.pdf">winning presentation PDF</a>.</p></noscript>
+          </section>
+          <div class="project-copy">
+            <p>As chair of our team’s advisory council for the competition, I helped turn an open-ended national energy problem into a fifteen-part investment plan. Our workflow connected a layered research atlas, census-based household targeting, a digitised transmission network, generation and peak-demand analysis, and proposed energy exchanges with Italy and Algeria. Each investment had a delivery sequence, financing logic, and a reason to proceed—or a condition to stop.</p>
+            <p>We tested costs, delays, implementation barriers, and household uptake across 20,000 Monte Carlo runs. The final plan’s $2.19 billion P80 public budget stayed below the competition ceiling in 95% of runs. Median projected 2036 impacts included 2.78 TWh per year of clean or saved electricity and about 92,000 additional households moving away from wood heating relative to the census trend. The interactive study above exposes the evidence, decisions, and uncertainty behind those estimates; the animated finals deck preserves how we defended them on December 5, 2026.</p>
+          </div>
+          <footer class="project-footer">
+            <a class="primary-action" href="/portfolio/switch/" target="_blank" rel="noopener">Explore the full study <span aria-hidden="true">↗</span></a>
+          </footer>
+        </article>
 
         <article class="project-card" id="project-sierra">
           <header class="project-header">

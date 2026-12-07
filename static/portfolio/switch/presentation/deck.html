@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joule Initiative · A ten-year energy plan for Tunisia</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+  html, body { margin: 0; background: #071a1a; overflow: hidden; }
+  #wrap { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: #CFE2E5; transform-origin: 0 0; }
+  svg { position: absolute; left: 0; top: 0; }
+  #cc { position: absolute; left: 50%; bottom: 130px; transform: translateX(-50%); max-width: 1380px; padding: 10px 22px; border-radius: 8px;
+        background: rgba(11, 38, 38, .9); color: #fff; font: 500 27px/1.35 "Segoe UI", Arial, sans-serif; text-align: center; visibility: hidden; }
+  #cc b { color: #46C9BD; font-weight: 700; margin-right: 8px; }
+  #ui { position: fixed; left: 12px; bottom: 12px; display: flex; gap: 8px; align-items: center; z-index: 9; font: 600 14px "Segoe UI", Arial; }
+  #ui button { font: inherit; padding: 8px 13px; border-radius: 7px; border: 0; background: #F7FBF9; color: #0B3B3C; cursor: pointer; }
+  #ui button.on { background: #E05A3F; color: #fff; }
+  #ui #bVoice.on { background: #2A9D8F; } #ui button:disabled { opacity: .5; cursor: default; }
+  #ui span { color: #EAF3F0; padding: 0 6px; }
+  #help { position: fixed; right: 12px; bottom: 12px; color: #9FC0B8; font: 13px "Segoe UI", Arial; z-index: 9; text-align: right; max-width: 30vw; pointer-events: none; }
+  body.render #ui, body.render #help, body.render #cc { display: none !important; }
+  body.clean #ui, body.clean #help { opacity: 0; transition: opacity .3s; } body.clean #ui:hover, body.clean #help:hover { opacity: 1; }
+  /* rehearsal (as in Round 3): REC badge, teleprompter right under a laptop webcam, mirrored camera self-view (the recording itself is not mirrored) */
+  #rec { position: fixed; right: 14px; top: 14px; z-index: 11; color: #fff; background: #E05A3F; font: 700 14px "Segoe UI"; padding: 6px 12px; border-radius: 6px; display: none; }
+  #prompter { position: fixed; top: 0; left: 50%; transform: translateX(-50%); width: 520px; height: 134px; box-sizing: border-box; overflow: hidden; z-index: 10; display: none;
+              background: rgba(7, 26, 26, .95); border-radius: 0 0 12px 12px; box-shadow: 0 6px 24px rgba(0,0,0,.35); font: 500 24px/36px "Segoe UI", Arial, sans-serif; color: #fff; }
+  #prompter .pl { position: absolute; left: 20px; right: 20px; top: 62px; height: 36px; white-space: nowrap; }
+  #prompter .who { font: 700 12px "Segoe UI", Arial; color: #46C9BD; letter-spacing: 1.5px; text-transform: uppercase; margin-right: 8px; vertical-align: 3px; }
+  #prompter .meta { position: absolute; left: 20px; right: 20px; top: 6px; font: 600 11px "Segoe UI", Arial; color: #7FA39B; letter-spacing: 1px; text-transform: uppercase; }
+  #prompter::after { content: ''; position: absolute; left: 8px; top: 74px; width: 4px; height: 14px; border-radius: 2px; background: #46C9BD; }
+  #prompter .end { color: #E05A3F; font-weight: 700; margin-left: 6px; }
+  #camview { position: fixed; right: 12px; bottom: 44px; width: 320px; height: 180px; object-fit: cover; transform: scaleX(-1); border: 3px solid #46C9BD; border-radius: 8px; background: #000; z-index: 9; display: none; }
+  #sw { position: fixed; top: 12px; right: 14px; z-index: 11; display: none; padding: 6px 14px; border-radius: 8px; background: rgba(7, 26, 26, .9); color: #fff;
+        font: 700 22px "Segoe UI", Arial, sans-serif; font-variant-numeric: tabular-nums; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
+  #sw .row { display: flex; align-items: center; gap: 10px; } #sw .pl { font: 500 14px "Segoe UI", Arial; color: #9FC0B8; }
+  #sw button { font: 600 12px "Segoe UI", Arial; padding: 3px 9px; border-radius: 5px; border: 0; background: rgba(255,255,255,.16); color: #fff; cursor: pointer; }
+  #sw button:hover { background: rgba(255,255,255,.3); } #sw .laps { font: 500 13px "Segoe UI", Arial; color: #CFE3DD; margin-top: 2px; } #sw .laps b { color: #fff; } #sw .laps:empty { display: none; } #sw.warn { background: #A9811A; } #sw.over { background: #E05A3F; } #sw.warn .pl, #sw.over .pl { color: #fff; }
+  #spd { position: fixed; left: 12px; bottom: 60px; z-index: 12; display: none; width: 300px; padding: 14px 16px; border-radius: 10px; background: rgba(7, 26, 26, .95); color: #EAF3F0;
+         font: 500 15px "Segoe UI", Arial, sans-serif; box-shadow: 0 6px 24px rgba(0,0,0,.35); }
+  #spd .hd { font: 700 12px "Segoe UI"; letter-spacing: 1.5px; text-transform: uppercase; color: #46C9BD; margin-bottom: 8px; }
+  #spd label { display: flex; justify-content: space-between; align-items: center; margin: 6px 0; } #spd input { width: 80px; font: 600 16px "Segoe UI"; padding: 4px 6px; border-radius: 6px; border: 0; text-align: right; }
+  #spd .own { margin-top: 8px; font-size: 13px; color: #B9D3CC; line-height: 1.35; } #spd .tot { margin: 10px 0 8px; color: #fff; font-weight: 600; } #spd button { font: 600 13px "Segoe UI"; padding: 6px 10px; border-radius: 6px; border: 0; background: #F7FBF9; color: #0B3B3C; cursor: pointer; }
+  body.render #prompter, body.render #camview, body.render #rec, body.render #sw, body.render #spd { display: none !important; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <svg id="s" width="1920" height="1080" viewBox="0 0 1920 1080">
+    <defs>
+      <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="9" flood-color="#0B2626" flood-opacity=".18"/></filter>
+      <filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="5"/></filter>
+      <pattern id="hatchW" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#2C7FB8" stroke-width="3"/></pattern>
+      <pattern id="hatchP" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#F3E3D2"/><line x1="0" y1="0" x2="0" y2="12" stroke="#C9762E" stroke-width="4"/></pattern>
+      <linearGradient id="skyDay" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#BFE0EA"/><stop offset="1" stop-color="#F3F1E4"/></linearGradient>
+      <linearGradient id="skyNight" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0E2C46"/><stop offset=".7" stop-color="#3A3F63"/><stop offset="1" stop-color="#C86B4A"/></linearGradient>
+      <linearGradient id="warm" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FCE6C8" stop-opacity=".0"/><stop offset="1" stop-color="#F7C48E" stop-opacity=".55"/></linearGradient>
+      <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#46C9BD" stop-opacity=".22"/><stop offset="1" stop-color="#46C9BD" stop-opacity="0"/></radialGradient>
+      <filter id="glow2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <linearGradient id="skySummer" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5FB3E0"/><stop offset=".75" stop-color="#BFE3F2"/><stop offset="1" stop-color="#F7E7B8"/></linearGradient>
+      <linearGradient id="skyWinter" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0A1B2E"/><stop offset="1" stop-color="#22405C"/></linearGradient>
+      <linearGradient id="skyDusk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2E3566"/><stop offset=".55" stop-color="#9B5A78"/><stop offset="1" stop-color="#F0955A"/></linearGradient>
+      <pattern id="paperT" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#F7F2E6"/><rect width="6" height="1" fill="#000" opacity=".025"/><circle cx="2" cy="4" r=".6" fill="#8B7B5A" opacity=".08"/></pattern>
+      <clipPath id="stageClip"><rect x="0" y="72" width="1920" height="958"/></clipPath>
+    </defs>
+    <g clip-path="url(#stageClip)">
+      <g id="cam"><image id="bg" href="assets/land_z8.png"/><g id="mapG"></g><g id="mapTop"></g></g>
+      <rect id="veil" x="0" y="72" width="1920" height="958" fill="#E2EDE9" opacity="0"/>
+      <g id="ex"></g>
+    </g>
+    <g id="frame"></g>
+  </svg>
+  <div id="cc"></div>
+</div>
+<div id="ui"><button id="bPresent" title="Click, Space or → to advance; ← to go back">Present (click to advance)</button><button id="bPlay" title="Plays straight through at each member's pace (⚙ Speeds), with the placeholder voices">▶ Auto-play at live pace</button>
+  <button id="bCC" title="Show the gist of each line (N)">Notes</button><button id="bVoice" class="on" title="Placeholder voices on or off (V)">🔊 Voice on</button>
+  <button id="bPrompt" title="Teleprompter: shows the current line at the top of the screen (↑↓ = speed)">Prompter</button>
+  <button id="bPV" title="Presenter window (P): prompter, stopwatch and what comes next, in its own window that you keep out of the Zoom share">🗔 Presenter window</button>
+  <button id="bSpd" title="Each member's speaking pace: the deck, prompter and voice follow it on their steps">⚙ Speeds</button>
+  <button id="bSw" title="Stopwatch while presenting: live time, the plan at this point, ahead or behind (T)">⏱ Stopwatch</button>
+  <button id="bRec" title="Record camera and voice while presenting: logs each click and saves one video file">● Record</button><span id="clock">step 1</span></div>
+<div id="help">Present: → / Space / click = next · ← = retake · ↑↓ = pace of this step · P = presenter window · T = stopwatch (L = lap, R = reset) · N = notes · V = voice · Esc = stop · ?from=12 starts at step 12 · ?team plays the recorded take</div>
+<div id="rec">● REC</div>
+<div id="sw"></div>
+<div id="spd"></div>
+<div id="prompter"></div>
+<video id="camview" muted playsinline autoplay></video>
+<script src="assets/geo.js"></script>
+<script src="assets/homes.js"></script>
+<script src="assets/r4.js"></script>
+<script>/* deck.html?team plays the team's recorded take (retime.py writes assets/voice_team.js); otherwise the placeholder voices */
+  document.write('<script src="assets/' + (new URLSearchParams(location.search).has('team') ? 'voice_team.js' : 'voice.js') + '"><\/script>');</script>
+<script>window.DECK_FINAL = true;   // the final deck: no voices, no rehearsal tools</script>
+<script src="deck_steps.js"></script>
+<script src="assets/qa.js"></script>
+<script>
+  Promise.all(['400 30px MontJ', '600 30px MontJ', '700 30px MontJ'].map(f => document.fonts.load(f))).then(() => {
+    const sc = document.createElement('script'); sc.src = 'deck.js';
+    sc.onload = () => { const i = document.createElement('script'); i.src = 'deck_qa_ill.js'; i.onload = i.onerror = () => { const q = document.createElement('script'); q.src = 'deck_qa.js'; document.body.appendChild(q); }; document.body.appendChild(i); };   // Q&A backup pages and their illustrations
+    document.body.appendChild(sc); });
+</script>
+</body>
+</html>
