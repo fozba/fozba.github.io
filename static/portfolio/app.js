@@ -75,7 +75,7 @@ const progress = {
 
 const appState = {
   currentSlide: 0,
-  requestedSlide: 0,
+  routePending: false,
   navigationReady: false,
   transitioning: false,
   plotModule: null,
@@ -89,10 +89,46 @@ const appState = {
   touchStart: null
 }
 
-function parseRequestedSlide () {
-  const match = window.location.hash.match(/(?:slide|act)-(\d+)/)
-  if (!match) return 0
-  return Math.max(0, Math.min(slides.length - 1, Number(match[1]) || 0))
+function requestedLocation () {
+  let id
+  try { id = decodeURIComponent(window.location.hash.slice(1)) } catch { id = '' }
+  const project = document.getElementById(id)
+  if (project?.matches('.project-card')) {
+    const index = slides.indexOf(project.closest('.slide'))
+    if (index >= 0) return { index, heading: project.querySelector('h3') }
+  }
+  const match = id.match(/^(?:slide|act)-(\d+)$/)
+  return { index: match ? Math.min(slides.length - 1, Number(match[1])) : 0 }
+}
+
+function navigateFromHash () {
+  if (!appState.navigationReady || appState.transitioning) {
+    appState.routePending = true
+    return
+  }
+  appState.routePending = false
+  const hash = window.location.hash
+  const { index, heading } = requestedLocation()
+  goToSlide(index, {
+    focusHeading: false,
+    announce: false,
+    updateHash: false,
+    // Let native fragment scrolling and responsive layout settle first.
+    onArrival: () => window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+      // A newer link may have arrived while the slide was moving.
+      if (window.location.hash !== hash) return navigateFromHash()
+      const slide = slides[index]
+      const clearance = (document.querySelector('.context-header')?.getBoundingClientRect().height || 0) + 24
+      const top = heading ? slide.scrollTop + heading.getBoundingClientRect().top - slide.getBoundingClientRect().top - clearance : 0
+      slide.scrollTo({ top: Math.max(0, top), behavior: 'instant' })
+      if (heading) {
+        heading.setAttribute('tabindex', '-1')
+        heading.focus({ preventScroll: true })
+        announcement.textContent = `${heading.textContent} project`
+      }
+      updateScrollCue()
+    }))
+  })
 }
 
 function setProgress (target, completed, total, phase, message) {
@@ -220,15 +256,18 @@ function resizeVisiblePlots () {
   }
 }
 
-function goToSlide (index, { focusHeading = true, announce = true } = {}) {
+function goToSlide (index, { focusHeading = true, announce = true, updateHash = true, onArrival } = {}) {
   if (!appState.navigationReady || appState.transitioning) return
   const target = Math.max(0, Math.min(slides.length - 1, index))
-  if (target === appState.currentSlide) return
+  if (target === appState.currentSlide) {
+    onArrival?.()
+    return
+  }
 
   appState.currentSlide = target
   appState.transitioning = true
   track.style.setProperty('--active-slide', String(target))
-  window.history.replaceState(null, '', `#slide-${target}`)
+  if (updateHash) window.history.replaceState(null, '', `#slide-${target}`)
 
   slides.forEach((slide, slideIndex) => {
     const active = slideIndex === target
@@ -252,6 +291,8 @@ function goToSlide (index, { focusHeading = true, announce = true } = {}) {
       heading?.focus({ preventScroll: true })
     }
     if (announce) announcement.textContent = `${slides[target].dataset.slideLabel} section`
+    onArrival?.()
+    if (appState.routePending) navigateFromHash()
   }
 
   const handleTransitionEnd = event => {
@@ -273,7 +314,7 @@ function updateScrollCue () {
 }
 
 function setupNavigation () {
-  appState.requestedSlide = parseRequestedSlide()
+  window.addEventListener('hashchange', navigateFromHash)
   slides.forEach((slide, index) => {
     const active = index === 0
     slide.toggleAttribute('inert', !active)
@@ -1423,7 +1464,7 @@ async function preparePortfolio () {
     appState.navigationReady = true
     appState.transitioning = false
     syncNavigation()
-    if (appState.requestedSlide > 0) goToSlide(appState.requestedSlide, { focusHeading: false, announce: false })
+    navigateFromHash()
   }
 }
 

@@ -50,6 +50,20 @@ Downloaded archives remain in `.tools/downloads/`, making repeated setup runs
 fast. Delete only `.tools/` if a completely clean toolchain reinstall is needed;
 the directory is ignored by Git.
 
+## Portfolio direct links
+
+Portfolio projects support direct links using their article IDs, for example
+`/portfolio/#project-switch`, `/portfolio/#project-sierra`, and
+`/portfolio/#project-dcism`. These open the containing slide and position the
+project heading below the fixed header. Existing `#slide-N` and `#act-N` links
+still open the corresponding section. Hash changes and browser back/forward
+navigation also resolve project links.
+
+With a local server running and Playwright available, run
+`node scripts/dev/test-portfolio-links.cjs` for browser regression checks.
+`BASE_URL`, `BROWSER_EXECUTABLE`, and `PLAYWRIGHT_MODULE` can select another
+server or an existing browser/tool installation.
+
 ## Switch competition showcase
 
 The guided study is at `/portfolio/switch/` and loads inside the portfolio only
